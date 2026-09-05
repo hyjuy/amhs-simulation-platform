@@ -1,0 +1,24 @@
+{
+  "name": "amhs-ros2-lyrical",
+  "build": {
+    "dockerfile": "../infra/docker/ros2-dev.Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/workspaces/amhs-simulation-platform",
+  "containerEnv": {
+    "ROS_DOMAIN_ID": "42",
+    "ROS_LOCALHOST_ONLY": "1",
+    "TZ": "Asia/Seoul"
+  },
+  "postCreateCommand": "bash infra/docker/verify-environment.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-iot.vscode-ros",
+        "ms-python.python",
+        "ms-vscode.cpptools",
+        "ms-azuretools.vscode-docker"
+      ]
+    }
+  }
+}

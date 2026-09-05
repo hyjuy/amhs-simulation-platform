@@ -1,0 +1,10 @@
+services:
+  ai-service:
+    build:
+      context: .
+      dockerfile: infra/docker/ai.Dockerfile
+    image: amhs-ai:local
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    command: ['python', '-c', 'import sys; print("AI service ready", sys.version)']

@@ -1,0 +1,17 @@
+# Request a time-window reservation for an ordered candidate route.
+string requester_id
+unique_identifier_msgs/UUID job_id
+string vehicle_id
+string[] requested_segment_ids
+builtin_interfaces/Time desired_entry_at
+float32 reservation_window_sec
+bool allow_alternative_route
+---
+# Reservation outcome. Callers must not enter a segment unless granted is true.
+bool granted
+string reservation_id
+string[] reserved_segment_ids
+builtin_interfaces/Time entry_at
+builtin_interfaces/Time estimated_arrival_at
+uint8 rejection_code
+string reason

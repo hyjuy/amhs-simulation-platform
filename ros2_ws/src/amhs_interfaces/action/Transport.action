@@ -1,0 +1,18 @@
+# Goal: dispatch a transport job through fleet and traffic control.
+amhs_interfaces/TransportJob job
+bool allow_reroute
+bool reserve_route
+---
+# Result: terminal outcome for the requested transport.
+bool success
+uint8 status_code
+string failure_reason
+string assigned_vehicle_id
+builtin_interfaces/Time completed_at
+---
+# Feedback: progress suitable for MES/WebSocket forwarding.
+float32 progress
+string vehicle_id
+string current_segment_id
+string status_message
+builtin_interfaces/Time estimated_arrival_at

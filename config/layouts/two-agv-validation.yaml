@@ -1,0 +1,30 @@
+layout_id: two-agv-validation-v1
+coordinate_system: meters
+nodes:
+  - id: source-a
+    x: 0
+    y: 0
+    type: station
+  - id: junction-1
+    x: 5
+    y: 0
+    type: junction
+  - id: destination-b
+    x: 10
+    y: 0
+    type: station
+segments:
+  - id: segment-source-junction
+    from: source-a
+    to: junction-1
+    length_m: 5
+    capacity: 1
+  - id: segment-junction-destination
+    from: junction-1
+    to: destination-b
+    length_m: 5
+    capacity: 1
+validation:
+  initial_vehicle_count: 2
+  promotion_vehicle_counts: [2, 4, 8, 16]
+  required: [no_collision, no_carrier_loss, reproducible_seed]
