@@ -7,7 +7,7 @@ from amhs_simulator.agv_controller import AGVController, CommandRejected, Motion
 
 
 class AGVControllerTests(unittest.TestCase):
-    def test_first_agv_completes_an_exact_clockwise_quarter_turn(self):
+    def test_first_agv_completes_an_exact_positive_quarter_turn(self):
         controller = AGVController(vehicle_id="agv-01", x_m=3.0, y_m=7.0, heading_rad=0.0)
 
         result = controller.execute(MotionCommand(command_id="turn-001", vehicle_id="agv-01", turn_degrees=90))
