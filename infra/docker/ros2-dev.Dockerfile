@@ -10,6 +10,7 @@ RUN apt-get update \
         build-essential \
         git \
         python3-colcon-common-extensions \
+        ros-lyrical-ros-gz \
         python3-pip \
         python3-rosdep \
         python3-setuptools \
