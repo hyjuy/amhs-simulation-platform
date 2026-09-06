@@ -13,7 +13,7 @@ class LegacyBurgerModelTests(unittest.TestCase):
         model = ET.parse(path).getroot().find('model')
         joints = {j.get('name'): j for j in model.findall('joint')}
         self.assertTrue({'wheel_left_joint', 'wheel_right_joint', 'dump_joint'} <= joints.keys())
-        self.assertEqual(joints['dump_joint'].findtext('axis/limit/upper'), '0.6')
+        self.assertAlmostEqual(float(joints['dump_joint'].findtext('axis/limit/upper')), 0.6)
         self.assertIsNotNone(model.find("link[@name='dumper_bin']"))
         sensors = {s.get('type'): s for s in model.findall('.//sensor')}
         self.assertTrue({'imu', 'gpu_lidar'} <= sensors.keys())

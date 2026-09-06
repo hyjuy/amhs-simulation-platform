@@ -67,10 +67,4 @@ env PYTHONPATH=ros2_ws/src/amhs_simulator python3 -m amhs_simulator.validation_h
 The expected CLI exit code is 2. A state-machine test run is not simulator
 physics validation.
 
-`add_cell(root, layout)` replaces fleet markers in a generated SDF with two
-static transport-device markers and two fixed arm markers. The legacy layout
-has no loading/unloading mapping, so these are provisional positions beside the
-first two starts, not operational station coordinates. The existing preview
-command and world are unchanged. ROS/Gazebo acknowledgements, actual station
-mapping, motion, physical safety observers and seed/scenario validation remain
-next integration work.
+The original static scene has been replaced by the [physical Burger and OpenMANIPULATOR-X models](physical-models.md), with sensor delivery and actuator motion verified in Gazebo. The Handover domain still consumes external acknowledgements; physical cargo possession and safe clearance sensing require further integration.

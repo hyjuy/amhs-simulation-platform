@@ -1,12 +1,17 @@
-"""Illustrative static cell markers; no physical arm model or motion control."""
-from amhs_simulator.layout_preview import element
+"""Compose the original Burger and official fixed-base OpenMANIPULATOR-X assets."""
+import copy
+from pathlib import Path
+import xml.etree.ElementTree as ET
+from .layout_preview import element
+
+MODELS = Path(__file__).resolve().parents[4] / 'sim/gazebo/models'
 
 
 def add_cell(root, layout):
-    """Place two transporters and provisional arm markers at the first two starts.
+    """Insert two physical transporters and two anchored, articulated arms.
 
-    The legacy layout has no loading/unloading station mapping. Arm positions
-    beside the starts are review placeholders, not commissioned station poses.
+    Arm placement remains a review layout beside the original first two starts.
+    Their base is fixed to the world; the arm models themselves remain dynamic.
     """
     world = root.find('world')
     if world is None:
@@ -19,28 +24,39 @@ def add_cell(root, layout):
         raise ValueError('two valid fleet start nodes required') from exc
     if len(positions) != 2:
         raise ValueError('two valid fleet start nodes required')
+    models = {name: ET.parse(MODELS / name / 'model.sdf').getroot().find('model')
+              for name in ('legacy_burger', 'open_manipulator_x')}
+    if any(model is None for model in models.values()):
+        raise ValueError('physical model asset is missing its SDF model')
 
+    def instance(asset, name, x, y, yaw=0):
+        model = copy.deepcopy(models[asset])
+        model.set('name', name)
+        pose = model.find('pose')
+        if pose is None:
+            pose = element(model, 'pose')
+        pose.text = f'{x} {y} 0.02 0 0 {yaw}'
+        for item in model.iter():
+            if item.tag in ('topic', 'odom_topic', 'tf_topic', 'frame_id', 'child_frame_id', 'gz_frame_id') and item.text:
+                item.text = item.text.replace('/model/' + asset + '/', '/' + name + '/')
+                item.text = item.text.replace('/' + asset + '/', '/' + name + '/')
+                if item.tag in ('frame_id', 'child_frame_id', 'gz_frame_id'):
+                    item.text = item.text.replace(asset + '/', name + '/')
+        return model
+
+    cell = [instance('legacy_burger', f'burger_{number}', x, y)
+            for number, (x, y) in enumerate(positions, 1)]
+    cell += [instance('open_manipulator_x', name, x + .65, y, 3.141592653589793)
+             for name, (x, y) in zip(('loading_arm', 'unloading_arm'), positions)]
     for starts in world.findall("model[@name='fleet_starts']"):
         world.remove(starts)
-
-    def marker(name, x, y):
-        model = element(world, 'model', name=name)
-        element(model, 'static', 'true')
-        element(model, 'pose', f'{x} {y} 0 0 0 0')
-        return element(model, 'link', name='marker')
-
-    def box(link, name, pose, size, color):
-        visual = element(link, 'visual', name=name)
-        element(visual, 'pose', pose)
-        element(element(element(visual, 'geometry'), 'box'), 'size', size)
-        material = element(visual, 'material')
-        element(material, 'ambient', color)
-        element(material, 'diffuse', color)
-
-    for number, (x, y) in enumerate(positions, 1):
-        box(marker(f'burger_{number}', x, y), 'body', '0 0 0.15 0 0 0',
-            '0.24 0.24 0.3', '0.2 0.8 0.3 1')
-    for name, (x, y) in zip(('loading_arm', 'unloading_arm'), positions):
-        link = marker(name, x + 0.7, y)
-        box(link, 'pedestal', '0 0 0.3 0 0 0', '0.2 0.2 0.6', '1 0.65 0.1 1')
-        box(link, 'reach', '-0.25 0 0.65 0 0 0', '0.7 0.12 0.12', '1 0.65 0.1 1')
+    for model in cell:
+        world.append(model)
+    plugins = {p.get('name') for p in world.findall('plugin')}
+    for filename, name in [('physics', 'Physics'), ('user-commands', 'UserCommands'),
+                           ('sensors', 'Sensors'), ('imu', 'Imu'), ('scene-broadcaster', 'SceneBroadcaster')]:
+        full_name = 'gz::sim::systems::' + name
+        if full_name not in plugins:
+            plugin = element(world, 'plugin', filename='gz-sim-' + filename + '-system', name=full_name)
+            if name == 'Sensors':
+                element(plugin, 'render_engine', 'ogre2')

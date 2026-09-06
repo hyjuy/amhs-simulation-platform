@@ -19,7 +19,9 @@ The [fixed-station handover model](../mes-analytics/station-handover.md) now emi
 
 The [ROS/Gazebo station runtime](../mes-analytics/station-runtime.md) now receives external acknowledgements on ROS topics using the Gazebo simulation clock; its two-job topic-to-artifact smoke check passes.
 
-Next work: implement actual device/arm motion and sensed acknowledgements with physical safety observers, capture an
+The [physical Burger/OpenMANIPULATOR-X cell](../mes-analytics/physical-models.md) now passes real Gazebo movement, IMU/LiDAR delivery, and arm/gripper feedback checks using the reused ROS1 Burger and official arm model.
+
+Next work: connect physical cargo/clearance acknowledgements and safety observers, capture an
 independent final snapshot, and execute the required reproducibility seed/scenario
 matrix with MES visibility. These full scale-promotion conditions remain open;
 one synthetic harness run does not establish fleet capacity.

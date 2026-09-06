@@ -16,12 +16,13 @@ class OpenManipulatorModelTests(unittest.TestCase):
             self.assertIsNotNone(joints[name].find('axis/limit'))
         self.assertTrue(any(j.findtext('parent') == 'world' and j.get('type') == 'fixed' for j in joints.values()))
         mimic = joints['gripper_right_joint'].find('axis/mimic')
-        self.assertIsNotNone(mimic)
-        self.assertEqual(mimic.get('joint'), 'gripper_left_joint')
+        self.assertIsNone(mimic, 'DART does not implement mimic constraints')
         plugins = model.findall('plugin')
         self.assertTrue(any('JointStatePublisher' in p.get('name', '') for p in plugins))
         controlled = {p.findtext('joint_name') for p in plugins if 'JointPositionController' in p.get('name', '')}
-        self.assertEqual(controlled, {'joint1', 'joint2', 'joint3', 'joint4', 'gripper_left_joint'})
+        self.assertEqual(controlled, {'joint1', 'joint2', 'joint3', 'joint4', 'gripper_left_joint', 'gripper_right_joint'})
+        palm_topics = [p.findtext('topic') for p in plugins if p.findtext('joint_name') in {'gripper_left_joint', 'gripper_right_joint'}]
+        self.assertEqual(palm_topics, ['/open_manipulator_x/gripper_left_joint/cmd_pos'] * 2)
         for uri in model.findall('.//mesh/uri'):
             self.assertTrue((MODEL_DIR.parent / uri.text.removeprefix('model://')).is_file(), uri.text)
         self.assertTrue((MODEL_DIR / 'LICENSE').is_file())

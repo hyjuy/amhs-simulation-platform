@@ -2,9 +2,9 @@
 
 `run_station_runtime.sh` starts Gazebo with the illustrative station scene, a
 one-way Gazebo-to-ROS clock bridge and the `amhs_station` ROS node. This is a real
-ROS transport integration. The scene markers remain static; no device motion,
-robot-arm actuator or physical acknowledgement sensor is implemented. The smoke
-client supplies external acknowledgements explicitly.
+ROS transport integration. The [physical models](physical-models.md) now provide Burger drive, LiDAR/IMU
+and OpenMANIPULATOR-X joint/gripper control. The acknowledgement smoke client
+still supplies external confirmations; it is not a physical pickup sensor.
 
 ## Run in the ROS development container
 
@@ -76,8 +76,9 @@ at 90 seconds, but its client timed out under two simultaneous GUI processes;
 it is not counted as a passing end-to-end check.
 
 Container `amhs-station-live` was left running with the Gazebo scene and closed
-smoke-run node. Actual motion and physical confirmation sensing are still the
-next work, not a capability claimed by this runtime.
+smoke-run node. That run predates the [physical model replacement](physical-models.md); actual
+motion and sensor feedback are now verified there. Physical pickup confirmation
+and automated handover remain next work.
 
 Clock bridge syntax follows the [official ros_gz_bridge documentation](https://docs.ros.org/en/ros2_packages/jazzy/api/ros_gz_bridge/index.html),
 and was verified against the installed Lyrical image. See
