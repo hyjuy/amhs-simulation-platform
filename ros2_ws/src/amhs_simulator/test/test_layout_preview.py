@@ -1,10 +1,13 @@
 """The overlay preserves layout coordinates and cannot alter vehicle physics."""
 import json
+import contextlib
+import io
+import tempfile
 from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
 
-from amhs_simulator.layout_preview import build_world
+from amhs_simulator.layout_preview import build_world, main
 
 ROOT = Path(__file__).resolve().parents[4]
 
@@ -29,6 +32,16 @@ class LayoutPreviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_world(dict(nodes=[], segments=[{'from':'missing','to':'missing'}],
                              fleet=[]), ROOT / 'sim/gazebo/worlds/legacy_warehouse.sdf')
+
+    def test_cli_creates_parseable_reproducible_world_in_output_directory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'preview/world.sdf'
+            with contextlib.redirect_stdout(io.StringIO()):
+                main(['--root', str(ROOT), '--output', str(output)])
+                first = output.read_bytes()
+                main(['--root', str(ROOT), '--output', str(output)])
+            self.assertEqual(first, output.read_bytes())
+            self.assertEqual(ET.parse(output).find('world').get('name'), 'amhs_layout_review')
 
 
 if __name__ == '__main__':
