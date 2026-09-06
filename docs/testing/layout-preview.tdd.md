@@ -17,3 +17,13 @@
 - Screen pixels were not inspected by the agent; user visual confirmation pending.
   Qt/EGL warnings appeared, but no fatal error was observed.
 - Graphify update succeeded: 251 nodes, 374 edges, 29 communities.
+
+## Minimal runtime revision
+
+- RED checkpoint e8f27ff: old output had 2,748 visuals instead of required 76.
+- Runtime now retains 64 internal rack boxes, 12 static vehicle markers and an
+  invisible ground collision plane. Optional overlay retains route/node IDs.
+- Gazebo validation exposed duplicate visual/collision names; collision suffixes
+  and a same-link name uniqueness regression assertion resolve the issue.
+- Regenerated runtime SDF passed gz sdf -k (Valid.). No runtime speedup or RTF
+  claim is made: rendering count reduction is verified, driving is not connected.

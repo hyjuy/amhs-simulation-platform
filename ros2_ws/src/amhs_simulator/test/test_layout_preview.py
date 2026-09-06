@@ -39,6 +39,9 @@ class LayoutPreviewTests(unittest.TestCase):
         self.assertEqual(len(root.findall('.//visual')), 76)
         self.assertEqual(len(root.findall(".//model[@name='legacy_shelves']/link/visual")), 64)
         self.assertEqual(len(root.findall('.//collision')), 65)
+        for link in root.findall('.//link'):
+            names = [child.get('name') for child in link if child.get('name')]
+            self.assertEqual(len(names), len(set(names)))
         self.assertEqual(root.findall('.//mesh'), [])
         self.assertEqual(root.findall(".//model[@name='directed_routes']"), [])
         self.assertEqual({m.get('name') for m in root.findall('.//model')},

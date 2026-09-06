@@ -1,7 +1,9 @@
 """Generate a static Gazebo review world from the imported ROS1 contract."""
 import argparse
+import copy
 import json
 import math
+import re
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -13,7 +15,7 @@ def element(parent, tag, text=None, **attrs):
     return child
 
 
-def build_world(layout, legacy_world):
+def build_world(layout, legacy_world, overlay=False):
     nodes = {n['id']: n for n in layout['nodes']}
     if any(s[k] not in nodes for s in layout['segments'] for k in ('from', 'to')):
         raise ValueError('segment endpoint absent from layout')
@@ -35,33 +37,50 @@ def build_world(layout, legacy_world):
         element(model, 'static', 'true')
         return element(model, 'link', name='markers')
 
-    def visual(link, name, pose, size, color, mesh=False):
+    def visual(link, name, pose, size, color):
         item = element(link, 'visual', name=name)
         element(item, 'pose', ' '.join(str(v) for v in pose))
         geometry = element(item, 'geometry')
-        shape = element(geometry, 'mesh' if mesh else 'box')
-        element(shape, 'uri' if mesh else 'size', size)
+        shape = element(geometry, 'box')
+        element(shape, 'size', size)
         material = element(item, 'material')
         for field in ('ambient', 'diffuse'):
             element(material, field, color)
         element(item, 'cast_shadows', 'false')
         return item
 
-    visual(layer('review_floor'), 'floor', (0, -8, -0.06, 0, 0, 0),
-           '30 25 0.1', '0.22 0.25 0.3 1')
+    floor = element(layer('review_floor'), 'collision', name='ground')
+    plane = element(element(floor, 'geometry'), 'plane')
+    element(plane, 'normal', '0 0 1')
+    element(plane, 'size', '30 25')
     shelves = layer('legacy_shelves')
     source = ET.parse(legacy_world).getroot()
     for model in source.findall('./world/model'):
         include = model.find('include')
         if include is not None and include.findtext('uri') == 'model://shelf':
+            # shelf1..shelf72 are the internal pickup racks; shelf1-1 etc.
+            # are the separate outer display racks in the source world.
+            if not re.fullmatch(r'shelf\d+', model.get('name', '')):
+                continue
             # Source shelf models have no parent pose. Fail rather than silently
             # dropping a future nested transform.
             if model.find('pose') is not None:
                 raise ValueError('shelf parent transform requires composition')
             pose = [float(v) for v in include.findtext('pose', '0 0 0 0 0 0').split()]
+            pose[2] += 1.0
             item = visual(shelves, model.get('name'), pose,
-                          'model://shelf/meshes/shelf.dae', '0.35 0.5 0.7 1', mesh=True)
-            element(item, 'transparency', '0.55')
+                          '0.9 0.4 2', '0.35 0.5 0.7 1')
+            collision = element(shelves, 'collision', name=model.get('name') + '_collision')
+            collision.append(copy.deepcopy(item.find('pose')))
+            collision.append(copy.deepcopy(item.find('geometry')))
+    starts = layer('fleet_starts')
+    for vehicle in layout['fleet']:
+        node = nodes[vehicle['start_node']]
+        color = '0.2 1 0.3 1' if vehicle['id'].startswith('l') else '1 0.3 0.65 1'
+        visual(starts, vehicle['id'], (node['x'], node['y'], .24, 0, 0, 0),
+               '0.24 0.24 0.3', color)
+    if not overlay:
+        return root
     routes = layer('directed_routes')
     for i, segment in enumerate(layout['segments']):
         a, b = nodes[segment['from']], nodes[segment['to']]
@@ -84,12 +103,6 @@ def build_world(layout, legacy_world):
         if node['type'] == 'legacy_charging_station':
             visual(chargers, node['id'], (node['x'], node['y'], .065, 0, 0, 0),
                    '0.38 0.38 0.02', '1 0.8 0.1 1')
-    starts = layer('fleet_starts')
-    for vehicle in layout['fleet']:
-        node = nodes[vehicle['start_node']]
-        color = '0.2 1 0.3 1' if vehicle['id'].startswith('l') else '1 0.3 0.65 1'
-        visual(starts, vehicle['id'], (node['x'], node['y'], .24, 0, 0, 0),
-               '0.24 0.24 0.3', color)
     return root
 
 
@@ -97,9 +110,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--overlay', action='store_true', help='show route and QR debug markers')
     args = parser.parse_args(argv)
     layout = json.loads((args.root/'config/layouts/legacy-warehouse-ros1-v1.json').read_text())
-    root = build_world(layout, args.root/'sim/gazebo/worlds/legacy_warehouse.sdf')
+    root = build_world(layout, args.root/'sim/gazebo/worlds/legacy_warehouse.sdf', args.overlay)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     ET.indent(root)
     ET.ElementTree(root).write(args.output, encoding='utf-8', xml_declaration=True)

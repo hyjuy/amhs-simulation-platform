@@ -20,17 +20,32 @@ limited to two CPUs. No network port is published.
 
 ## What is displayed
 
+The default runtime scene now contains only 64 internal pickup shelf boxes and
+12 vehicle starting markers (76 visuals versus 2,748 previously). No outer walls,
+ceiling, decoration, mesh assets, or outer display shelves are loaded. A hidden
+ground collision plane remains. All shelf XY positions and yaw are preserved;
+their conservative box dimensions are 0.9 x 0.4 x 2 m, pending footprint review.
+Internal racks use source IDs shelf1..shelf72 (64 active source instances);
+the 16 shelf1-N/shelf2-N outer racks are omitted from generated output.
+
+The following diagnostic layers are optional:
+
+```bash
+bash sim/gazebo/run_layout_preview.sh --overlay
+```
+
 - Cyan: 723 directed segments, each with a two-stroke arrow near its destination.
 - White: 462 QR graph nodes.
 - Yellow: 24 legacy charging locations.
 - Green: six left Burger starting markers.
 - Pink: six right Burger starting markers.
-- Translucent blue: original shelf mesh at the original world's shelf include poses.
+- Blue: simple pickup shelf boxes at the original world's internal shelf poses.
 
-All models are static and have no collision shapes. The boxes marking vehicle
-starts are reference markers, not spawned robots. Shelf holes and separate
-shelf details, QR image textures, cargo and warehouse ground are not imported:
-this is a review scene using the original shelf mesh/poses and a neutral floor.
+All models are static. The hidden floor and 64 shelves have collision shapes.
+The boxes marking vehicle starts are reference markers, not spawned robots.
+Detailed meshes, QR image textures, cargo, exterior walls and ceiling are omitted.
+Archived source worlds remain available for reference; the launcher regenerates
+the simplified runtime scene instead of launching those archived worlds directly.
 
 The initial camera looks downward. Use Gazebo view controls to zoom/pan and
 the Entity tree to inspect the named layers. Node/vehicle visual names preserve IDs.
