@@ -6,4 +6,4 @@ ROS 2 `ament_python` package metadata plus a pure-Python 2D functional-validatio
 
 Replay gates cover one recorded run's accounting, declared safety and configured KPIs. Full scale acceptance still requires real simulator adapters, independent snapshots, reproducibility across the seed/scenario matrix and MES visibility. See the [harness integration guide](../../../docs/mes-analytics/validation-harness.md#fleet-stage-integration).
 
-The package has no ROS runtime dependency. ROS 2 nodes, Gazebo adapters, and layout loading belong in later increments so the initial traffic and fleet behavior can be tested quickly and deterministically.
+The pure domain modules remain testable without ROS. The station_runtime executable requires rclpy and std_msgs and accepts external handover acknowledgements using simulation time. See the [ROS/Gazebo runtime guide](../../../docs/mes-analytics/station-runtime.md). Physical motion and sensor acknowledgements remain follow-up work.
