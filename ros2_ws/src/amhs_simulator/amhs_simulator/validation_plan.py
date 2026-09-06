@@ -31,3 +31,18 @@ class FleetValidationPlan:
             return None
         self._stage_index += 1
         return self.current_fleet_size
+
+    def advance_after_replay(self, artifact_path):
+        """Advance on a current-fleet harness PASS, not full scale acceptance.
+
+        Recalculate the artifact's contract and events rather than trusting its
+        cached verdict. Rejected or unreadable evidence never changes the stage.
+        """
+        from .validation_harness import replay
+
+        result = replay(artifact_path)
+        if result['contract']['fleet_size'] != self.current_fleet_size:
+            raise ValueError('artifact fleet_size must match the current validation stage')
+        if result['status'] != 'PASS':
+            raise ValueError('replayed harness must PASS before fleet promotion: ' + result['status'])
+        return self.advance_after_pass()

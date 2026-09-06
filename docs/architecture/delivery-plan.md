@@ -6,6 +6,20 @@ Validate a two-AGV layout with single-capacity segment reservations. A scenario
 may advance from 2 to 4, 8, then 16 vehicles only after collision, carrier-loss,
 deadlock, and reproducibility gates pass.
 
+Current progress: the event-ledger validation harness evaluates accounting,
+declared safety and configured KPI gates. `FleetValidationPlan.advance_after_replay`
+connects one matching-fleet `PASS` artifact to the next ladder stage by replaying
+its events; failed or unevaluated evidence does not advance the plan. The default
+2/4/8/16 ladder and caller-managed `advance_after_pass()` remain available, with
+an optional explicit 2/4/6/8/10/12 experiment matrix. See the
+[harness integration guide](../mes-analytics/validation-harness.md#fleet-stage-integration)
+and [validation evidence](../testing/fleet-replay-promotion.tdd.md).
+
+Next work: connect real simulator events and safety observers, reconcile an
+independent final snapshot, and execute the required reproducibility seed/scenario
+matrix with MES visibility. These full scale-promotion conditions remain open;
+one synthetic harness run does not establish fleet capacity.
+
 ## Phase 2 — operational observability
 
 Publish ROS 2 vehicle, job, and rail-segment state through the API gateway to

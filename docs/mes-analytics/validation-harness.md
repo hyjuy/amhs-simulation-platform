@@ -5,11 +5,12 @@ run against an explicit contract. It supports the target of 12 AGVs and a job
 completion ratio of at least 0.99. Throughput and latency SLAs remain configurable;
 an unset SLA produces `NOT_EVALUATED`, never an implicit pass.
 
-This increment is independent of `FleetValidationPlan`. The existing default
-2/4/8/16 ladder and its caller-managed promotion API remain unchanged. Connecting
-the agreed 2/4/6/8/10/12 experiment matrix to real simulator events is follow-up
-work. A passing synthetic event fixture is not evidence that 12 physical or
-simulated vehicles meet the target.
+`FleetValidationPlan.advance_after_replay(path)` connects a recorded run to the
+fleet ladder by recalculating its harness result before advancing. The default
+2/4/8/16 ladder remains unchanged; the 2/4/6/8/10/12 experiment matrix can be
+configured explicitly. Connecting that matrix to real simulator events remains
+follow-up work. A passing synthetic event fixture is not evidence that 12
+physical or simulated vehicles meet the target.
 
 ## Input contract
 
@@ -119,6 +120,40 @@ derived from those same events, not an independently captured simulator snapshot
 Adapter snapshot reconciliation, scenario payload capture, real run invocation,
 multi-seed orchestration, peak/fault load generation and ROS/Gazebo connections
 remain follow-up work.
+
+## Fleet-stage integration
+
+After recording a run for the current fleet with all performance SLAs configured,
+use its artifact to request the next stage:
+
+```python
+from amhs_simulator.validation_plan import FleetValidationPlan
+
+plan = FleetValidationPlan()  # Default stages: (2, 4, 8, 16)
+next_fleet_size = plan.advance_after_replay('two-agv-run.json')
+
+# Optional experiment matrix; starts at two AGVs as well.
+experiment = FleetValidationPlan(stages=(2, 4, 6, 8, 10, 12))
+```
+
+`advance_after_replay` calls `replay`, ignoring cached verdicts and recalculating
+from the artifact's contract and event ledger. It raises `ValueError` if the
+artifact fleet differs from `current_fleet_size` or the recalculated status is
+`FAIL` or `NOT_EVALUATED`. File, parsing and other replay exceptions propagate.
+Every rejected or unreadable artifact leaves the current stage unchanged. A
+matching `PASS` advances once and returns the next fleet size; at the final
+stage it returns `None` and leaves the fleet unchanged. An artifact used to
+advance cannot be reused at the next stage because its fleet no longer matches.
+
+The existing `advance_after_pass()` remains caller-managed: it advances without
+reading evidence, and the caller is responsible for checking acceptance first.
+
+This integration enforces the harness accounting, declared safety and KPI gates
+for one recorded run. Full [scale promotion](2d-scale-validation.md#promotion-gate)
+still requires real simulator adapters, independent snapshot reconciliation,
+reproducibility across the required seed/scenario matrix, deadlock recovery
+checks and MES visibility. The API does not establish those conditions or certify
+fleet capacity.
 
 ## Baseline comparison
 
