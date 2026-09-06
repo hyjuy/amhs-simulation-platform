@@ -116,8 +116,10 @@ explicit JSON markers so the failure can be replayed. `replay(path)` recalculate
 from contract/events and ignores stored KPI verdicts.
 
 This is event-ledger replay, not a rerun of the simulator. The final snapshot is
-derived from those same events, not an independently captured simulator snapshot.
-Adapter snapshot reconciliation, scenario payload capture, real run invocation,
+derived from those same events. An optional `simulator_snapshot` argument captures
+adapter state independently and fails integrity on disagreement; artifacts retain
+it for replay. The [station handover adapter](station-handover.md) supplies this
+domain-state snapshot. Physical simulator snapshots, scenario payload capture, real run invocation,
 multi-seed orchestration, peak/fault load generation and ROS/Gazebo connections
 remain follow-up work.
 

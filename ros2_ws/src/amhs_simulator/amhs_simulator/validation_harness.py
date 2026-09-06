@@ -106,7 +106,7 @@ def _threshold(value, target, lower_is_better=False, eligible=True):
     return _gate('PASS' if passed else 'FAIL', 'Observed value compared with configured SLA')
 
 
-def evaluate(contract, events):
+def evaluate(contract, events, simulator_snapshot=None):
     """Evaluate ordered events; invalid telemetry fails closed, never a KPI pass.
 
     Cohort requests fall in [measurement_start_s, measurement_end_s). Their
@@ -175,6 +175,10 @@ def evaluate(contract, events):
               'final_snapshot': {'time_s': previous, 'jobs': jobs,
                                  'open_waits': [{'job_id': j, 'resource_id': r, 'started_s': t}
                                                 for (j, r), t in sorted(waits.items())]}}
+    if simulator_snapshot is not None:
+        result['simulator_snapshot'] = _json_safe(simulator_snapshot)
+        if simulator_snapshot != result['final_snapshot']:
+            errors.append('simulator snapshot differs from event ledger')
     gates = result['gates']
     gates['integrity'] = _gate('FAIL' if errors else 'PASS', '; '.join(errors) if errors else 'Event ledger reconciled with demand manifest')
     if errors:
@@ -256,7 +260,8 @@ def replay(path):
     source = json.loads(Path(path).read_text(encoding='utf-8'))
     if source.get('schema_version') != 1:
         raise ValueError('unsupported harness artifact schema_version')
-    return evaluate(Contract(**source['contract']), [Event(**item) for item in source['events']])
+    return evaluate(Contract(**source['contract']), [Event(**item) for item in source['events']],
+                    simulator_snapshot=source.get('simulator_snapshot'))
 
 
 def main(argv=None):

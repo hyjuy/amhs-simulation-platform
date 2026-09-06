@@ -15,7 +15,9 @@ an optional explicit 2/4/6/8/10/12 experiment matrix. See the
 [harness integration guide](../mes-analytics/validation-harness.md#fleet-stage-integration)
 and [validation evidence](../testing/fleet-replay-promotion.tdd.md).
 
-Next work: connect real simulator events and safety observers, reconcile an
+The [fixed-station handover model](../mes-analytics/station-handover.md) now emits timed job/wait/completion events and reconciles its independent domain snapshot with the ledger. Its caller-supplied acknowledgements and static scene markers do not implement ROS/Gazebo control or physical safety observers.
+
+Next work: connect ROS/Gazebo acknowledgements and physical safety observers, capture an
 independent final snapshot, and execute the required reproducibility seed/scenario
 matrix with MES visibility. These full scale-promotion conditions remain open;
 one synthetic harness run does not establish fleet capacity.
