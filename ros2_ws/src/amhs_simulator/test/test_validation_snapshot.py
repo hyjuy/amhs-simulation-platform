@@ -1,6 +1,5 @@
-﻿"""Independent simulator snapshots must agree with replayed event state."""
+"""Independent simulator snapshots must agree with replayed event state."""
 from copy import deepcopy
-import json
 from pathlib import Path
 import tempfile
 import unittest
