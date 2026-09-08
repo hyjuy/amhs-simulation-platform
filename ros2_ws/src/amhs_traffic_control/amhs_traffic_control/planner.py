@@ -90,7 +90,8 @@ def _conflict(graph, starts, routes):
 
 def _prioritized(graph, starts, goals, locked, blocked, max_steps, budget):
     routes = {}
-    vehicles = sorted(starts)
+    # Clear occupied junctions before routing more vehicles through them.
+    vehicles = sorted(starts, key=lambda v: (-len(graph.outgoing[starts[v]]), v))
     for vehicle in vehicles:
         constraints = set()
         # Unplanned vehicles still physically occupy their start nodes.

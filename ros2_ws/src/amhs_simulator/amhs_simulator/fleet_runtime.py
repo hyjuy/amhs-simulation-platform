@@ -121,6 +121,7 @@ def main(argv=None):
                            options.artifact)
     rclpy.init(args=ros_args)
     node = Node("amhs_fleet")
+    commands = None
     try:
         if node.get_parameter("use_sim_time").value is not True:
             raise ValueError("fleet runtime requires use_sim_time:=true")
@@ -156,12 +157,16 @@ def main(argv=None):
         node.create_timer(.1, timer)
         rclpy.spin(node)
     except KeyboardInterrupt:
-        runtime._stop("shutdown")
-        for command in runtime.drain_commands():
-            commands.publish(String(data=json.dumps(command)))
+        pass
     finally:
-        node.destroy_node()
-        rclpy.shutdown()
+        try:
+            runtime._stop("shutdown")
+            if commands is not None:
+                for command in runtime.drain_commands():
+                    commands.publish(String(data=json.dumps(command)))
+        finally:
+            node.destroy_node()
+            rclpy.shutdown()
 
 
 if __name__ == "__main__":
