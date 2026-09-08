@@ -50,5 +50,13 @@ class BoundaryTests(unittest.TestCase):
             fleet.acknowledge(command["command_id"], "v", "d", stopped=True, time_s=1)
 
 
+    def test_distinct_node_ids_cannot_hide_coincident_physical_starts(self):
+        raw = layout(["a", "b"], [])
+        for node in raw["nodes"]:
+            node.update(x=0, y=0)
+        with self.assertRaises(ValueError):
+            Graph.from_dict(raw)
+
+
 if __name__ == "__main__":
     unittest.main()

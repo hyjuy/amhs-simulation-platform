@@ -1,5 +1,8 @@
 """End-to-end fleet execution must retain existing harness reconciliation."""
 import copy
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
 from amhs_simulator.fleet_validation import run_scenario
@@ -52,6 +55,28 @@ class FleetValidationTests(unittest.TestCase):
         replayed = evaluate(Contract(**result["contract"]),
                             [Event(**event) for event in result["events"]], snapshot)
         self.assertEqual(replayed["gates"]["integrity"]["status"], "FAIL")
+
+
+    def test_execution_artifact_detaches_input_and_preserves_issued_order(self):
+        raw = scenario()
+        raw["seed"] = 1
+        result = run_scenario(raw)
+        commands = result["execution"]["frames"][0]["commands"]
+        self.assertEqual([c["vehicle_id"] for c in commands], ["one", "two"])
+        raw["jobs"][0]["pickup"] = "tampered"
+        self.assertEqual(result["execution"]["scenario"]["jobs"][0]["pickup"], "b")
+
+    def test_cli_writes_then_replays_and_rejects_invalid_input(self):
+        from amhs_simulator.fleet_validation import main
+        with tempfile.TemporaryDirectory() as tmp:
+            path, output = Path(tmp)/"scenario.json", Path(tmp)/"run.json"
+            path.write_text(json.dumps(scenario()))
+            self.assertEqual(main([str(path), "--output", str(output)]), 0)
+            self.assertEqual(main([str(output), "--output", str(output), "--replay"]), 0)
+            path.write_text("{}")
+            with self.assertRaises(SystemExit) as rejected:
+                main([str(path), "--output", str(output)])
+            self.assertEqual(rejected.exception.code, 1)
 
 
 if __name__ == "__main__":

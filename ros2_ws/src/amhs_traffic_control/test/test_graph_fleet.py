@@ -40,14 +40,14 @@ def verify(test, graph, starts, goals, result):
 
 class GraphTests(unittest.TestCase):
     def test_identifiers_direction_parallel_edges_and_input_detachment(self):
-        raw = layout(["?:??->", "?", "isolated"],
-                     [("?:??->", "?"), ("?:??->", "?")])
+        raw = layout(["\ud55c:\ucd9c\ubc1c->", "\ub05d", "isolated"],
+                     [("\ud55c:\ucd9c\ubc1c->", "\ub05d"), ("\ud55c:\ucd9c\ubc1c->", "\ub05d")])
         graph = Graph.from_dict(raw)
         raw["segments"].clear()
-        self.assertEqual(graph.distance("?:??->", "?"), 1)
-        self.assertIsNone(graph.distance("?", "?:??->"))
-        verify(self, graph, {"v": "?:??->"}, {"v": "?"},
-               plan(graph, {"v": "?:??->"}, {"v": "?"}))
+        self.assertEqual(graph.distance("\ud55c:\ucd9c\ubc1c->", "\ub05d"), 1)
+        self.assertIsNone(graph.distance("\ub05d", "\ud55c:\ucd9c\ubc1c->"))
+        verify(self, graph, {"v": "\ud55c:\ucd9c\ubc1c->"}, {"v": "\ub05d"},
+               plan(graph, {"v": "\ud55c:\ucd9c\ubc1c->"}, {"v": "\ub05d"}))
 
     def test_invalid_graphs_fail_at_boundary(self):
         good = layout(["a", "b"], [("a", "b")])
@@ -93,7 +93,6 @@ class GraphTests(unittest.TestCase):
 
 class PlannerTests(unittest.TestCase):
     def test_swap_uses_side_pocket_without_head_on_or_vertex_collision(self):
-        graph = Graph.from_dict(bidirectional(["a", "b", "p"], [("a", "b"), ("b", "p")]))
         # Swap requires a genuine passing loop, not a dead-end pocket in a line.
         graph = Graph.from_dict(bidirectional(["a", "b", "p"], [("a", "b"), ("b", "p"), ("p", "a")]))
         starts, goals = {"v1": "a", "v2": "b"}, {"v1": "b", "v2": "a"}
