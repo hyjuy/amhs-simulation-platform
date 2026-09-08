@@ -66,6 +66,8 @@ class Graph:
                 points[name] = xy
         if points and len(points) != len(nodes):
             raise ValueError("supply coordinates for every node or none")
+        if len(set(points.values())) != len(points):
+            raise ValueError("coincident coordinates must be represented by one exclusive node")
         resources = set()
         if not isinstance(data.get("resources", []), list):
             raise ValueError("resources must be a list")

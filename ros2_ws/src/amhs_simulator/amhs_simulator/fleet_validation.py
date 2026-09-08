@@ -4,6 +4,7 @@ This is topology/resource simulation evidence, not Gazebo contact or sensor
 evidence. Existing harness and replay semantics remain unchanged.
 """
 import argparse
+from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
@@ -45,6 +46,7 @@ class GraphPlant:
 
 
 def run_scenario(scenario):
+    scenario = deepcopy(scenario)
     graph = Graph.from_dict(scenario["layout"])
     starts = scenario.get("fleet")
     if starts is None:
@@ -135,7 +137,7 @@ def run_scenario(scenario):
             fleet.incident(kind, time_s=tick)
             reported.add(kind)
         if commands:
-            batch = commands
+            batch = list(commands)
         frames.append(dict(time_s=tick, positions=dict(plant.positions), cargo=dict(plant.cargo),
                            commands=commands, controller_status=fleet.status))
     fleet.close(time_s=drain)
