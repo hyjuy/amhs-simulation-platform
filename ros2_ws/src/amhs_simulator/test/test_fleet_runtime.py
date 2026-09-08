@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from amhs_simulator.fleet_runtime import FleetRuntime
 from amhs_simulator.fleet_validation import run_scenario, replay_execution
@@ -74,6 +76,48 @@ class RuntimeTests(unittest.TestCase):
             path.write_text(json.dumps(result))
             with self.assertRaises(ValueError):
                 replay_execution(path)
+
+
+    def test_ros_wiring_stops_all_vehicles_when_transport_raises(self):
+        from amhs_simulator.fleet_runtime import main
+        published, subscriptions, timers = {}, {}, []
+        class Node:
+            def __init__(self, name):
+                self.name = name
+            def get_parameter(self, name):
+                return SimpleNamespace(value=True)
+            def create_publisher(self, message_type, topic, depth):
+                published[topic] = []
+                return SimpleNamespace(publish=published[topic].append)
+            def create_subscription(self, message_type, topic, callback, depth):
+                subscriptions[topic] = callback
+            def create_timer(self, interval, callback):
+                timers.append(callback)
+            def get_clock(self):
+                return SimpleNamespace(now=lambda: SimpleNamespace(nanoseconds=1_000_000_000))
+            def destroy_node(self):
+                pass
+        def spin(node):
+            subscriptions["/amhs/fleet/input"](SimpleNamespace(data=json.dumps(
+                dict(action="submit", job_id="j1", pickup="b", dropoff="c"))))
+            timers[0]()
+            raise RuntimeError("transport lost")
+        modules = {"rclpy": SimpleNamespace(init=lambda args: None, spin=spin, shutdown=lambda: None),
+                   "rclpy.node": SimpleNamespace(Node=Node),
+                   "std_msgs": SimpleNamespace(),
+                   "std_msgs.msg": SimpleNamespace(String=lambda **kw: SimpleNamespace(**kw))}
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = scenario()
+            contract = run_scenario(raw)["contract"]
+            contract["safety_monitors"] = []
+            config, spec, artifact = [Path(tmp)/n for n in ("scenario.json", "contract.json", "run.json")]
+            config.write_text(json.dumps(raw))
+            spec.write_text(json.dumps(contract))
+            with patch.dict("sys.modules", modules), self.assertRaisesRegex(RuntimeError, "transport lost"):
+                main(["--scenario", str(config), "--contract", str(spec), "--artifact", str(artifact)])
+        messages = [json.loads(m.data) for m in published["/amhs/fleet/commands"]]
+        self.assertEqual({m["vehicle_id"] for m in messages if m["action"] == "stop"}, {"one", "two"})
+        self.assertTrue(published["/amhs/fleet/events"])
 
 
 if __name__ == "__main__":
