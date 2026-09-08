@@ -146,13 +146,26 @@ def run_scenario(scenario):
     return result
 
 
+
+def replay_execution(path):
+    """Re-run stored demand and compare controller trajectory, ledger and final state."""
+    recorded = json.loads(Path(path).read_text(encoding="utf-8"))
+    if recorded.get("execution", {}).get("scope") != "discrete_graph_simulation":
+        raise ValueError("only discrete graph simulation has reproducible plant execution")
+    recalculated = run_scenario(recorded["execution"]["scenario"])
+    if recalculated != recorded:
+        raise ValueError("execution replay differs from recorded trajectory or harness evidence")
+    return recalculated
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scenario", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--replay", action="store_true", help="re-run a complete execution artifact")
     args = parser.parse_args(argv)
     try:
-        result = run_scenario(json.loads(args.scenario.read_text(encoding="utf-8-sig")))
+        result = replay_execution(args.scenario) if args.replay else run_scenario(json.loads(args.scenario.read_text(encoding="utf-8-sig")))
         write_artifact(args.output, result)
     except (ValueError, KeyError, TypeError, OSError) as error:
         parser.exit(1, str(error)+"\n")

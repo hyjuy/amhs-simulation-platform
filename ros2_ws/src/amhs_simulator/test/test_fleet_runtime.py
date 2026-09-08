@@ -49,7 +49,8 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual({c["action"] for c in runtime.drain_commands()}, {"stop"})
             runtime.tick(60)
             result = json.loads(path.read_text())
-            self.assertEqual(result["gates"]["completion"]["status"], "FAIL")
+            self.assertEqual(result["status"], "FAIL")
+            self.assertEqual(result["gates"]["integrity"]["status"], "FAIL")
             self.assertEqual(result["execution"]["scope"], "external_acknowledgements")
             self.assertFalse(runtime.command("{}", 61)["accepted"])
 
