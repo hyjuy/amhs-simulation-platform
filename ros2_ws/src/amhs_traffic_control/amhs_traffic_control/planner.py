@@ -87,6 +87,30 @@ def _conflict(graph, starts, routes):
     return None
 
 
+
+def _prioritized(graph, starts, goals, locked, blocked, max_steps, budget):
+    routes = {}
+    vehicles = sorted(starts)
+    for vehicle in vehicles:
+        constraints = set()
+        # Unplanned vehicles still physically occupy their start nodes.
+        for other in set(starts)-set(routes)-{vehicle}:
+            constraints.update((tick, ("node", starts[other])) for tick in range(max_steps+1))
+        for other, route in routes.items():
+            node = starts[other]
+            for tick in range(max_steps+1):
+                edge_id = route[tick] if tick < len(route) else None
+                constraints.update((tick, token) for token in graph.move_resources(node, edge_id))
+                if edge_id is not None:
+                    node = graph.edges[edge_id].target
+        route = _route(graph, starts[vehicle], goals[vehicle], constraints,
+                       vehicle in locked, blocked, max_steps, budget)
+        if route is None:
+            return None
+        routes[vehicle] = route
+    return routes
+
+
 def plan(graph, starts, goals, *, locked=(), blocked_edges=(), max_steps=128, max_search=100000):
     if not isinstance(starts, dict) or not starts or set(starts) != set(goals):
         raise ValueError("starts and goals must map the same nonempty fleet")
@@ -107,7 +131,13 @@ def plan(graph, starts, goals, *, locked=(), blocked_edges=(), max_steps=128, ma
         return Plan("UNREACHABLE", {}, reason="directed goal is unreachable or vehicle is locked")
     if len(starts) == len(graph.nodes) and starts != goals:
         return Plan("INFEASIBLE", {}, reason="exclusive move barriers require an empty destination")
-    budget, serial = [max_search], count()
+    # Fast reservation planning handles ordinary throughput; CBS recovers priority failures.
+    fast_budget = [max_search//3]
+    routes = _prioritized(graph, starts, goals, locked, blocked, max_steps, fast_budget)
+    fast_used = max_search//3-fast_budget[0]
+    if routes is not None:
+        return Plan("PASS", routes, fast_used)
+    budget, serial = [max_search-fast_used], count()
     constraints = {v: frozenset() for v in sorted(starts)}
     routes = {v: _route(graph, starts[v], goals[v], (), v in locked, blocked, max_steps, budget)
               for v in sorted(starts)}

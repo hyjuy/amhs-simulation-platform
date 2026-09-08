@@ -20,6 +20,7 @@ class Fleet:
         self.ack_timeout_s = number(ack_timeout_s, "ack_timeout_s", positive=True)
         self.max_steps, self.max_search = max_steps, max_search
         self._blocked = frozenset()
+        self._failed_plan = None
 
     @property
     def positions(self):
@@ -71,14 +72,13 @@ class Fleet:
     def submit(self, job_id, pickup, dropoff, *, time_s):
         self._at(time_s)
         identifier(job_id)
-        if (job_id in self._jobs or pickup not in self.graph.nodes or dropoff not in self.graph.nodes
-                or self.status == "FAULTED"):
-            raise ValueError("duplicate job, unknown station or faulted fleet")
+        if (job_id in self._jobs or pickup not in self.graph.nodes or dropoff not in self.graph.nodes):
+            raise ValueError("duplicate job or unknown station")
         job = dict(pickup=pickup, dropoff=dropoff, vehicle=None, phase="queued",
                    requested_s=time_s, terminal_s=None)
         self._jobs[job_id] = job
         self._emit("requested", job_id)
-        if (self.graph.distance(pickup, dropoff, self._blocked) is None or
+        if (self.status == "FAULTED" or self.graph.distance(pickup, dropoff, self._blocked) is None or
                 all(self.graph.distance(n, pickup, self._blocked) is None for n in self._positions.values())):
             job.update(phase="rejected", terminal_s=time_s)
             self._emit("rejected", job_id)
@@ -151,7 +151,8 @@ class Fleet:
         if self.status == "FAULTED":
             return []
         live = any(j["terminal_s"] is None for j in self._jobs.values())
-        if live and time_s-self._last_progress > self.ack_timeout_s:
+        expired = any(time_s-c["issued_s"] > self.ack_timeout_s for c in self._pending.values())
+        if expired or (live and time_s-self._last_progress > self.ack_timeout_s):
             self.incident("deadlock", time_s=time_s)
             return []
         if self._pending:
@@ -162,11 +163,17 @@ class Fleet:
             if goals is None:
                 self.status = "INFEASIBLE"
                 return []
+            signature = (tuple(sorted(self._positions.items())), tuple(sorted(goals.items())),
+                         frozenset(locked), self._blocked)
+            if signature == self._failed_plan:
+                return []
             result = plan(self.graph, self._positions, goals, locked=locked,
                           blocked_edges=self._blocked, max_steps=self.max_steps, max_search=self.max_search)
             self.status = result.status
             if result.status != "PASS":
+                self._failed_plan = signature
                 return []
+            self._failed_plan = None
             self._routes = {v: list(route) for v, route in result.routes.items()}
         if not any(self._routes.values()):
             self.status = "WAITING" if self._active else "IDLE"
@@ -193,6 +200,9 @@ class Fleet:
         if (self.status == "FAULTED" or command is None or command["vehicle_id"] != vehicle_id
                 or command["target"] != node_id or stopped is not True):
             raise ValueError("arrival requires matching live command, vehicle, target and stopped=true")
+        if time_s-command["issued_s"] > self.ack_timeout_s:
+            self.incident("deadlock", time_s=time_s)
+            raise ValueError("arrival acknowledgement timed out; reservations retained")
         if any(v != vehicle_id and n == node_id for v, n in self._positions.items()):
             self.incident("collision", time_s=time_s)
             raise ValueError("arrival node is occupied")
