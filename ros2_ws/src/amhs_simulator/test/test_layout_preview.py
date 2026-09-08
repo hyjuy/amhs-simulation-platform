@@ -1,5 +1,6 @@
 """The overlay preserves layout coordinates and cannot alter vehicle physics."""
 import json
+import math
 import contextlib
 import io
 import tempfile
@@ -56,6 +57,26 @@ class LayoutPreviewTests(unittest.TestCase):
                 main(['--root', str(ROOT), '--output', str(output)])
             self.assertEqual(first, output.read_bytes())
             self.assertEqual(ET.parse(output).find('world').get('name'), 'amhs_layout_review')
+
+
+    def test_agv_map_review_has_two_aligned_robots_and_graph_without_arms(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)/"agv-map.sdf"
+            with contextlib.redirect_stdout(io.StringIO()):
+                main(["--root", str(ROOT), "--output", str(output), "--overlay", "--agvs"])
+            root = ET.parse(output)
+            self.assertEqual(len(root.findall(".//model[@name='qr_nodes']/link/visual")), 462)
+            self.assertEqual(len(root.findall(".//model[@name='directed_routes']/link/visual")), 723*3)
+            self.assertEqual(root.findall(".//model[@name='fleet_starts']"), [])
+            self.assertEqual(root.findall(".//model[@name='loading_arm']"), [])
+            self.assertEqual(root.findall(".//model[@name='unloading_arm']"), [])
+            for number, y in ((1, -1.5), (2, -2.5)):
+                robot = root.find(".//model[@name='burger_"+str(number)+"']")
+                self.assertIsNotNone(robot)
+                pose = list(map(float, robot.findtext("pose").split()))
+                self.assertEqual(pose[:2], [-11.5, y])
+                self.assertAlmostEqual(abs(pose[5]), math.pi)
+                self.assertNotEqual(robot.findtext("static"), "true")
 
 
 if __name__ == '__main__':
