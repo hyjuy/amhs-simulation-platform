@@ -1,0 +1,10 @@
+{
+  "scenario_id": "legacy-warehouse-2d-v1",
+  "layout_file": "config/layouts/legacy-warehouse-ros1-v1.json",
+  "fleet": [
+    "lburger1",
+    "lburger2"
+  ],
+  "fleet_sizes": [2, 4, 12],
+  "repetitions": 10
+}
