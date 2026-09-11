@@ -1,0 +1,298 @@
+{
+  "scenario_id": "telemetry-six-hub-v1",
+  "layout": {
+    "layout_id": "telemetry-six-hub-v1",
+    "nodes": [
+      {
+        "id": "hub"
+      },
+      {
+        "id": "s0"
+      },
+      {
+        "id": "p0"
+      },
+      {
+        "id": "d0"
+      },
+      {
+        "id": "s1"
+      },
+      {
+        "id": "p1"
+      },
+      {
+        "id": "d1"
+      },
+      {
+        "id": "s2"
+      },
+      {
+        "id": "p2"
+      },
+      {
+        "id": "d2"
+      },
+      {
+        "id": "s3"
+      },
+      {
+        "id": "p3"
+      },
+      {
+        "id": "d3"
+      },
+      {
+        "id": "s4"
+      },
+      {
+        "id": "p4"
+      },
+      {
+        "id": "d4"
+      },
+      {
+        "id": "s5"
+      },
+      {
+        "id": "p5"
+      },
+      {
+        "id": "d5"
+      }
+    ],
+    "segments": [
+      {
+        "id": "s0-in",
+        "from": "s0",
+        "to": "hub"
+      },
+      {
+        "id": "s0-out",
+        "from": "hub",
+        "to": "s0"
+      },
+      {
+        "id": "p0-in",
+        "from": "p0",
+        "to": "hub"
+      },
+      {
+        "id": "p0-out",
+        "from": "hub",
+        "to": "p0"
+      },
+      {
+        "id": "d0-in",
+        "from": "d0",
+        "to": "hub"
+      },
+      {
+        "id": "d0-out",
+        "from": "hub",
+        "to": "d0"
+      },
+      {
+        "id": "s1-in",
+        "from": "s1",
+        "to": "hub"
+      },
+      {
+        "id": "s1-out",
+        "from": "hub",
+        "to": "s1"
+      },
+      {
+        "id": "p1-in",
+        "from": "p1",
+        "to": "hub"
+      },
+      {
+        "id": "p1-out",
+        "from": "hub",
+        "to": "p1"
+      },
+      {
+        "id": "d1-in",
+        "from": "d1",
+        "to": "hub"
+      },
+      {
+        "id": "d1-out",
+        "from": "hub",
+        "to": "d1"
+      },
+      {
+        "id": "s2-in",
+        "from": "s2",
+        "to": "hub"
+      },
+      {
+        "id": "s2-out",
+        "from": "hub",
+        "to": "s2"
+      },
+      {
+        "id": "p2-in",
+        "from": "p2",
+        "to": "hub"
+      },
+      {
+        "id": "p2-out",
+        "from": "hub",
+        "to": "p2"
+      },
+      {
+        "id": "d2-in",
+        "from": "d2",
+        "to": "hub"
+      },
+      {
+        "id": "d2-out",
+        "from": "hub",
+        "to": "d2"
+      },
+      {
+        "id": "s3-in",
+        "from": "s3",
+        "to": "hub"
+      },
+      {
+        "id": "s3-out",
+        "from": "hub",
+        "to": "s3"
+      },
+      {
+        "id": "p3-in",
+        "from": "p3",
+        "to": "hub"
+      },
+      {
+        "id": "p3-out",
+        "from": "hub",
+        "to": "p3"
+      },
+      {
+        "id": "d3-in",
+        "from": "d3",
+        "to": "hub"
+      },
+      {
+        "id": "d3-out",
+        "from": "hub",
+        "to": "d3"
+      },
+      {
+        "id": "s4-in",
+        "from": "s4",
+        "to": "hub"
+      },
+      {
+        "id": "s4-out",
+        "from": "hub",
+        "to": "s4"
+      },
+      {
+        "id": "p4-in",
+        "from": "p4",
+        "to": "hub"
+      },
+      {
+        "id": "p4-out",
+        "from": "hub",
+        "to": "p4"
+      },
+      {
+        "id": "d4-in",
+        "from": "d4",
+        "to": "hub"
+      },
+      {
+        "id": "d4-out",
+        "from": "hub",
+        "to": "d4"
+      },
+      {
+        "id": "s5-in",
+        "from": "s5",
+        "to": "hub"
+      },
+      {
+        "id": "s5-out",
+        "from": "hub",
+        "to": "s5"
+      },
+      {
+        "id": "p5-in",
+        "from": "p5",
+        "to": "hub"
+      },
+      {
+        "id": "p5-out",
+        "from": "hub",
+        "to": "p5"
+      },
+      {
+        "id": "d5-in",
+        "from": "d5",
+        "to": "hub"
+      },
+      {
+        "id": "d5-out",
+        "from": "hub",
+        "to": "d5"
+      }
+    ]
+  },
+  "fleet": {
+    "r1": "s0",
+    "r2": "s1",
+    "r3": "s2",
+    "r4": "s3",
+    "r5": "s4",
+    "r6": "s5"
+  },
+  "jobs": [
+    {
+      "id": "j1",
+      "pickup": "p0",
+      "dropoff": "d0",
+      "at_s": 0
+    },
+    {
+      "id": "j2",
+      "pickup": "p1",
+      "dropoff": "d1",
+      "at_s": 0
+    },
+    {
+      "id": "j3",
+      "pickup": "p2",
+      "dropoff": "d2",
+      "at_s": 0
+    },
+    {
+      "id": "j4",
+      "pickup": "p3",
+      "dropoff": "d3",
+      "at_s": 0
+    },
+    {
+      "id": "j5",
+      "pickup": "p4",
+      "dropoff": "d4",
+      "at_s": 0
+    },
+    {
+      "id": "j6",
+      "pickup": "p5",
+      "dropoff": "d5",
+      "at_s": 0
+    }
+  ],
+  "seed": 7,
+  "service_s": 2,
+  "measurement_end_s": 100,
+  "drain_end_s": 120,
+  "ack_timeout_s": 60
+}

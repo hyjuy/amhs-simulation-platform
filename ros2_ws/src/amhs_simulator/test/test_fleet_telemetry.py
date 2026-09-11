@@ -1,5 +1,9 @@
 """Collection evidence: persistence, exact transitions, censored waits and CLI."""
 import csv
+import io
+from contextlib import redirect_stdout, redirect_stderr
+from types import SimpleNamespace
+from unittest.mock import patch
 import json
 from pathlib import Path
 import subprocess
@@ -43,7 +47,7 @@ class TelemetryTests(unittest.TestCase):
             report = summarize(folder)
             self.assertEqual(report["state_robot_seconds"]["WAITING_BARRIER"], 4)
             self.assertEqual(report["state_robot_seconds"]["WAITING_ROUTE"], 3)
-            rows = list(csv.DictReader((folder/"state_intervals.csv").open()))
+            rows = list(csv.DictReader(io.StringIO((folder/"state_intervals.csv").read_text())))
             self.assertEqual(rows[-1]["censored"], "True")
             self.assertEqual(rows[-1]["duration_s"], "2")
             self.assertFalse(report["physical_safety_verified"])
@@ -97,6 +101,95 @@ class TelemetryTests(unittest.TestCase):
             self.assertEqual(report["fleet_size"], 6)
             self.assertTrue((folder/"wait_samples.csv").exists())
             self.assertTrue((folder/"execution.json").exists())
+
+
+    def test_ros_subscriptions_preserve_clock_sensor_stamp_and_bad_input(self):
+        from amhs_simulator.fleet_telemetry import record_ros, TOPICS
+        from amhs_simulator.fleet_validation import run_scenario
+        from test_fleet_validation import scenario
+        subscriptions = {}
+        class Node:
+            def __init__(self, name):
+                pass
+            def get_parameter(self, name):
+                return SimpleNamespace(value=True)
+            def create_subscription(self, kind, topic, callback, qos):
+                subscriptions[topic] = callback
+            def get_clock(self):
+                return SimpleNamespace(now=lambda: SimpleNamespace(nanoseconds=5_000_000_000))
+            def get_logger(self):
+                return SimpleNamespace(info=lambda text: None)
+            def destroy_node(self):
+                pass
+        def convert(value):
+            if isinstance(value, SimpleNamespace):
+                return {k: convert(v) for k, v in vars(value).items()}
+            return value
+        def spin(node):
+            subscriptions["/amhs/fleet/input"](SimpleNamespace(data="{"))
+            subscriptions["/clock"](SimpleNamespace(clock=SimpleNamespace(sec=5, nanosec=0)))
+            subscriptions["/one/odom"](SimpleNamespace(
+                header=SimpleNamespace(stamp=SimpleNamespace(sec=4, nanosec=500_000_000)),
+                pose=SimpleNamespace(x=1.2)))
+            subscriptions["/amhs/fleet/state"](SimpleNamespace(data=json.dumps(
+                {"jobs": {"j1": {"phase": "queued"}}, "diagnostics": {}})))
+            subscriptions["/amhs/fleet/transitions"](SimpleNamespace(data="{}"))
+            subscriptions["/amhs/fleet/commands"](SimpleNamespace(data='{"issued_s":"bad"}'))
+            raise KeyboardInterrupt
+        modules = {
+            "rclpy": SimpleNamespace(init=lambda args: None, shutdown=lambda: None, spin=spin),
+            "rclpy.node": SimpleNamespace(Node=Node),
+            "rclpy.qos": SimpleNamespace(qos_profile_sensor_data=object()),
+            "nav_msgs": SimpleNamespace(), "nav_msgs.msg": SimpleNamespace(Odometry=object),
+            "rosgraph_msgs": SimpleNamespace(), "rosgraph_msgs.msg": SimpleNamespace(Clock=object),
+            "std_msgs": SimpleNamespace(), "std_msgs.msg": SimpleNamespace(String=object),
+            "rosidl_runtime_py": SimpleNamespace(),
+            "rosidl_runtime_py.convert": SimpleNamespace(message_to_ordereddict=convert)}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            raw = scenario()
+            spec = run_scenario(raw)["contract"]
+            config, contract, output = root/"scenario.json", root/"contract.json", root/"run"
+            config.write_text(json.dumps(raw))
+            contract.write_text(json.dumps(spec))
+            with patch.dict(sys.modules, modules):
+                record_ros(output, config, contract, ["one=/one/odom"], [])
+                original = (output/"summary.json").read_bytes()
+                with self.assertRaises(FileExistsError):
+                    record_ros(output, config, contract, ["one=/one/odom"], [])
+                self.assertEqual((output/"summary.json").read_bytes(), original)
+                with self.assertRaises(ValueError):
+                    record_ros(root/"invalid", config, contract, ["absent=/odom"], [])
+            records = [json.loads(line) for line in (output/"events.jsonl").read_text().splitlines()]
+            sensor = next(r for r in records if r["topic"] == "/one/odom")
+            self.assertEqual(sensor["source_time_s"], 4.5)
+            self.assertEqual(sensor["simulation_time_s"], 5)
+            self.assertEqual(sensor["vehicle_id"], "one")
+            self.assertIsNone(records[0]["simulation_time_s"])
+            self.assertTrue(set(TOPICS) <= set(subscriptions))
+            report = json.loads((output/"summary.json").read_text())
+            self.assertGreaterEqual(len(report["data_quality_issues"]), 2)
+            self.assertEqual(report["final_jobs"]["j1"]["phase"], "queued")
+
+    def test_cli_export_summary_and_truncated_journal_recovery(self):
+        from amhs_simulator.fleet_telemetry import main
+        root = Path(__file__).resolve().parents[4]
+        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            run = Path(tmp)/"run"
+            self.assertEqual(main(["simulate", str(root/"data/scenarios/fleet-telemetry-six.json"),
+                                   "--output", str(run)]), 0)
+            exported = Path(tmp)/"exported"
+            self.assertEqual(main(["export", str(run/"execution.json"), "--output", str(exported)]), 0)
+            with (exported/"events.jsonl").open("a") as stream:
+                stream.write('{"partial"')
+            self.assertEqual(main(["summarize", str(exported)]), 0)
+            report = json.loads((exported/"summary.json").read_text())
+            self.assertFalse(report["intervals_complete"])
+            self.assertEqual(report["metrics"]["completed"], 6)
+            with self.assertRaises(SystemExit):
+                main(["export", str(run/"execution.json"), "--output", str(run)])
+            with self.assertRaises(SystemExit):
+                main(["summarize", str(run), "--unknown"])
 
 
 if __name__ == "__main__":
