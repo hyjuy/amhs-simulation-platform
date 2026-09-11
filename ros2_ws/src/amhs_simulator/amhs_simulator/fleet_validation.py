@@ -139,12 +139,14 @@ def run_scenario(scenario):
         if commands:
             batch = list(commands)
         frames.append(dict(time_s=tick, positions=dict(plant.positions), cargo=dict(plant.cargo),
-                           commands=commands, controller_status=fleet.status))
+                           commands=commands, controller_status=fleet.status,
+                           diagnostics=fleet.diagnostics()))
     fleet.close(time_s=drain)
     result = evaluate(contract, [Event(**e) for e in fleet.events], fleet.snapshot())
     result["execution"] = dict(scope="discrete_graph_simulation", frames=frames,
                                final_positions=dict(plant.positions), final_cargo=dict(plant.cargo),
-                               scenario=scenario)
+                               scenario=scenario, state_machine_version=1,
+                               transitions=fleet.transitions, final_diagnostics=fleet.diagnostics())
     return result
 
 
@@ -155,6 +157,12 @@ def replay_execution(path):
     if recorded.get("execution", {}).get("scope") != "discrete_graph_simulation":
         raise ValueError("only discrete graph simulation has reproducible plant execution")
     recalculated = run_scenario(recorded["execution"]["scenario"])
+    if "state_machine_version" not in recorded["execution"]:
+        # Preserve replay of pre-state-machine evidence; new versioned evidence compares every field.
+        for key in ("state_machine_version", "transitions", "final_diagnostics"):
+            recalculated["execution"].pop(key)
+        for frame in recalculated["execution"]["frames"]:
+            frame.pop("diagnostics")
     if recalculated != recorded:
         raise ValueError("execution replay differs from recorded trajectory or harness evidence")
     return recalculated

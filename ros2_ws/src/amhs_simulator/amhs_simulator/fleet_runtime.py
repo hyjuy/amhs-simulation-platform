@@ -29,6 +29,7 @@ class FleetRuntime:
         self.contract, self.artifact = contract, artifact
         self.closed = self._stopped = False
         self._commands, self._published = [], 0
+        self._published_transitions = 0
         self._demand = {j["id"]: j for j in scenario["jobs"]}
         if set(self._demand) != set(contract.expected_job_ids) or len(self._demand) != len(scenario["jobs"]):
             raise ValueError("scenario demand must match contract manifest")
@@ -48,7 +49,9 @@ class FleetRuntime:
             self.control.close(time_s=self.contract.drain_end_s)
             result = evaluate(self.contract, [Event(**e) for e in self.control.events], self.control.snapshot())
             result["execution"] = dict(scope="external_acknowledgements",
-                                       final_positions=self.control.positions, pending=self.control.pending)
+                                       final_positions=self.control.positions, pending=self.control.pending,
+                                       state_machine_version=1, transitions=self.control.transitions,
+                                       final_diagnostics=self.control.diagnostics())
             write_artifact(self.artifact, result)
             self.closed = True
             return True
@@ -91,9 +94,19 @@ class FleetRuntime:
                       "transfer": self.control.confirm_transfer, "block_edges": self.control.block_edges}[action]
             method(**data, time_s=time_s)
             self.tick(time_s)
-            return dict(accepted=True, action=action, snapshot=self.control.snapshot())
+            return dict(accepted=True, action=action, snapshot=self.control.snapshot(),
+                        diagnostics=self.control.diagnostics())
         except (ValueError, TypeError, KeyError) as error:
-            return dict(accepted=False, error=str(error), snapshot=self.control.snapshot())
+            if self.control.status == "FAULTED":
+                self._stop("faulted")
+            return dict(accepted=False, error=str(error), snapshot=self.control.snapshot(),
+                        diagnostics=self.control.diagnostics())
+
+    def drain_transitions(self):
+        transitions = self.control.transitions
+        pending = transitions[self._published_transitions:]
+        self._published_transitions = len(transitions)
+        return pending
 
     def drain_commands(self):
         pending, self._commands = self._commands, []
@@ -127,6 +140,7 @@ def main(argv=None):
             raise ValueError("fleet runtime requires use_sim_time:=true")
         commands = node.create_publisher(String, "/amhs/fleet/commands", 100)
         events = node.create_publisher(String, "/amhs/fleet/events", 100)
+        transitions = node.create_publisher(String, "/amhs/fleet/transitions", 100)
         state = node.create_publisher(String, "/amhs/fleet/state", 10)
         results = node.create_publisher(String, "/amhs/fleet/result", 100)
 
@@ -141,9 +155,12 @@ def main(argv=None):
                 publish(commands, command)
             for event in runtime.drain_events():
                 publish(events, event)
+            for transition in runtime.drain_transitions():
+                publish(transitions, transition)
             publish(state, dict(positions=runtime.control.positions, jobs=runtime.control.jobs,
                                 cargo=runtime.control.cargo, pending=runtime.control.pending,
-                                status=runtime.control.status, closed=runtime.closed))
+                                status=runtime.control.status, closed=runtime.closed,
+                                diagnostics=runtime.control.diagnostics()))
 
         def receive(message):
             publish(results, runtime.command(message.data, now()))
