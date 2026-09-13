@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(amhs_grip LANGUAGES CXX)
+find_package(gz-sim REQUIRED)
+add_library(amhs_grip SHARED Grip.cc)
+target_link_libraries(amhs_grip PRIVATE gz-sim::gz-sim)
+target_compile_features(amhs_grip PRIVATE cxx_std_17)
