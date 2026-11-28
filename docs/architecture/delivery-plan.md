@@ -21,8 +21,10 @@ The [ROS/Gazebo station runtime](../mes-analytics/station-runtime.md) now receiv
 
 The [physical Burger/OpenMANIPULATOR-X cell](../mes-analytics/physical-models.md) now passes real Gazebo movement, IMU/LiDAR delivery, and arm/gripper feedback checks using the reused ROS1 Burger and official arm model.
 
-Next work: connect physical cargo/clearance acknowledgements and safety observers, capture an
-independent final snapshot, and execute the required reproducibility seed/scenario
+The [graph-independent fleet controller](../mes-analytics/graph-fleet-control.md) now provides arbitrary directed graph input, fleet dispatch, conflict-free move barriers, external acknowledgements, and independent graph-plant observations connected to the existing harness. Ring/grid/hub and legacy-layout repeatability matrices are covered. Complete execution replay checks trajectories as well as ledger reconciliation.
+
+Next work: connect robot-specific segment following, physical cargo/clearance acknowledgements and safety observers, capture a
+physical independent final snapshot, and execute the required physical reproducibility seed/scenario
 matrix with MES visibility. These full scale-promotion conditions remain open;
 one synthetic harness run does not establish fleet capacity.
 
