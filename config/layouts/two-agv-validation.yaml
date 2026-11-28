@@ -13,6 +13,13 @@ nodes:
     x: 10
     y: 0
     type: station
+resources:
+  - id: robot-arm-a
+    type: robot_arm
+    x: 0
+    y: 2
+    serves: source-a
+    operation: load_carrier
 segments:
   - id: segment-source-junction
     from: source-a
