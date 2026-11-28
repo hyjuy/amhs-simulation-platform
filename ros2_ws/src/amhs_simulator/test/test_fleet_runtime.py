@@ -102,8 +102,9 @@ class RuntimeTests(unittest.TestCase):
                 dict(action="submit", job_id="j1", pickup="b", dropoff="c"))))
             timers[0]()
             raise RuntimeError("transport lost")
-        modules = {"rclpy": SimpleNamespace(init=lambda args: None, spin=spin, shutdown=lambda: None),
+        modules = {"rclpy": SimpleNamespace(init=lambda args, signal_handler_options: None, spin=spin, shutdown=lambda: None),
                    "rclpy.node": SimpleNamespace(Node=Node),
+                   "rclpy.signals": SimpleNamespace(SignalHandlerOptions=SimpleNamespace(NO=0)),
                    "std_msgs": SimpleNamespace(),
                    "std_msgs.msg": SimpleNamespace(String=lambda **kw: SimpleNamespace(**kw))}
         with tempfile.TemporaryDirectory() as tmp:

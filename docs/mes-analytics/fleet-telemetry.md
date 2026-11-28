@@ -166,3 +166,21 @@ and verifies at least five messages from each stream. It does not send
 motion commands or pretend fleet-controller topics are present.
 See `artifacts/fleet-telemetry-gazebo-20260912-01/check.json` for the verified
 run. A new output directory is required on every invocation.
+
+## Six physical robot capture
+
+The isolated pickup capture now connects FleetRuntime commands to six measured
+odometry followers and records /amhs/fleet/observations alongside controller topics.
+The passive collector itself still does not drive robots.
+
+Inside the installed container, from the repository root:
+
+```bash
+source /opt/ros/lyrical/setup.bash
+export PYTHONPATH=ros2_ws/src/amhs_traffic_control:ros2_ws/src/amhs_simulator
+python3 sim/gazebo/run_six_fleet_capture.py --output artifacts/my-six-physical-capture
+```
+
+See [six-robot capture evidence](../testing/six-fleet-capture.tdd.md) for measured
+arrival errors, state durations, repeat instructions and limitations. Six pickup
+legs passed; cargo transfer, full transport and bottleneck reduction remain unverified.

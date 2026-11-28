@@ -122,6 +122,7 @@ class FleetRuntime:
 def main(argv=None):
     import rclpy
     from rclpy.node import Node
+    from rclpy.signals import SignalHandlerOptions
     from std_msgs.msg import String
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -132,7 +133,7 @@ def main(argv=None):
     runtime = FleetRuntime(json.loads(options.scenario.read_text(encoding="utf-8-sig")),
                            Contract(**json.loads(options.contract.read_text(encoding="utf-8-sig"))),
                            options.artifact)
-    rclpy.init(args=ros_args)
+    rclpy.init(args=ros_args, signal_handler_options=SignalHandlerOptions.NO)
     node = Node("amhs_fleet")
     commands = None
     try:

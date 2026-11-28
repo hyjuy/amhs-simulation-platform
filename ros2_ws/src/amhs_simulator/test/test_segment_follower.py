@@ -98,5 +98,70 @@ class SegmentFollowerTests(unittest.TestCase):
             add_cell(world, layout, vehicle_count=6)
 
 
+
+    def test_ros_adapter_measured_ack_and_shutdown_zero(self):
+        from types import SimpleNamespace as NS
+        from unittest.mock import patch
+        import tempfile
+        from amhs_simulator.segment_follower import main
+        published, callbacks = {}, {}
+        state = {"time": 1, "index": 0, "wall": 0}
+        class Node:
+            def __init__(self, name):
+                pass
+            def get_parameter(self, name):
+                return NS(value=True)
+            def create_publisher(self, cls, topic, depth):
+                published[topic] = []
+                return NS(publish=published[topic].append)
+            def create_subscription(self, cls, topic, callback, qos):
+                callbacks[topic] = callback
+            def get_clock(self):
+                return NS(now=lambda: NS(nanoseconds=int(state["time"]*1e9)))
+            def destroy_node(self):
+                state["destroyed"] = True
+        def twist():
+            return NS(linear=NS(x=0., y=0., z=0.), angular=NS(x=0., y=0., z=0.))
+        def spin(node, timeout_sec):
+            samples = [(1, 0, 0), (2, .49, .1), (2.1, .49, 0), (2.4, .49, 0)]
+            i = state["index"]
+            if i == len(samples):
+                raise KeyboardInterrupt
+            stamp, x, speed = samples[i]
+            state.update(time=stamp, index=i+1)
+            velocity = twist()
+            velocity.linear.x = speed
+            message = NS(header=NS(stamp=NS(sec=int(stamp), nanosec=round((stamp-int(stamp))*1e9))),
+                         pose=NS(pose=NS(position=NS(x=x, y=0), orientation=NS(x=0, y=0, z=0, w=1))),
+                         twist=NS(twist=velocity))
+            callbacks["/burger_1/odom"](message)
+            if i == 0:
+                callbacks["/amhs/fleet/commands"](NS(data=json.dumps(command())))
+        def monotonic():
+            state["wall"] += .06
+            return state["wall"]
+        def initialize(**kwargs):
+            self.assertEqual(kwargs["signal_handler_options"], 0)
+        modules = {"rclpy": NS(init=initialize, ok=lambda: True, spin_once=spin, try_shutdown=lambda: None),
+                   "rclpy.node": NS(Node=Node), "rclpy.qos": NS(qos_profile_sensor_data=object()),
+                   "rclpy.signals": NS(SignalHandlerOptions=NS(NO=0)),
+                   "geometry_msgs": NS(), "geometry_msgs.msg": NS(Twist=twist),
+                   "nav_msgs": NS(), "nav_msgs.msg": NS(Odometry=object),
+                   "std_msgs": NS(), "std_msgs.msg": NS(String=lambda **kw: NS(**kw))}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"scenario.json"
+            path.write_text(json.dumps(dict(layout=LAYOUT, fleet={"r1": "a"},
+                            motion={"r1": dict(model="burger_1", spawn_yaw=math.pi, max_speed=.12)})))
+            with patch.dict("sys.modules", modules), patch("amhs_simulator.segment_follower.time.monotonic", monotonic), patch("amhs_simulator.segment_follower.time.sleep"):
+                main(["--scenario", str(path)])
+        acks = [json.loads(m.data) for m in published["/amhs/fleet/input"]]
+        self.assertEqual(len(acks), 1)
+        self.assertTrue(acks[0]["stopped"])
+        velocities = published["/burger_1/cmd_vel"]
+        self.assertGreater(velocities[0].linear.x, 0)
+        self.assertTrue(all(m.linear.x == 0 and m.angular.z == 0 for m in velocities[-5:]))
+        self.assertTrue(state["destroyed"])
+
+
 if __name__ == "__main__":
     unittest.main()

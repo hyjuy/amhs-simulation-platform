@@ -1,0 +1,81 @@
+{
+  "scenario_id": "generic-fleet-smoke",
+  "layout": {
+    "layout_id": "generic-directed-ring-v1",
+    "nodes": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      },
+      {
+        "id": "C"
+      },
+      {
+        "id": "D"
+      },
+      {
+        "id": "E"
+      },
+      {
+        "id": "F"
+      }
+    ],
+    "segments": [
+      {
+        "id": "edge-0",
+        "from": "A",
+        "to": "B"
+      },
+      {
+        "id": "edge-1",
+        "from": "B",
+        "to": "C"
+      },
+      {
+        "id": "edge-2",
+        "from": "C",
+        "to": "D"
+      },
+      {
+        "id": "edge-3",
+        "from": "D",
+        "to": "E"
+      },
+      {
+        "id": "edge-4",
+        "from": "E",
+        "to": "F"
+      },
+      {
+        "id": "edge-5",
+        "from": "F",
+        "to": "A"
+      }
+    ]
+  },
+  "fleet": {
+    "agv1": "A",
+    "agv2": "D"
+  },
+  "jobs": [
+    {
+      "id": "job1",
+      "pickup": "B",
+      "dropoff": "C",
+      "at_s": 0
+    },
+    {
+      "id": "job2",
+      "pickup": "E",
+      "dropoff": "F",
+      "at_s": 0
+    }
+  ],
+  "seed": 7,
+  "measurement_end_s": 50,
+  "drain_end_s": 60,
+  "ack_timeout_s": 30,
+  "service_s": 1
+}

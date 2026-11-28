@@ -13,7 +13,7 @@ from amhs_traffic_control.graph import number
 from .validation_harness import _json_safe, write_artifact
 
 PREFIX = "/amhs/fleet/"
-TOPICS = [PREFIX+n for n in ("input", "commands", "events", "transitions", "state", "result")]
+TOPICS = [PREFIX+n for n in ("input", "commands", "events", "transitions", "state", "result", "observations")]
 
 
 class Journal:
