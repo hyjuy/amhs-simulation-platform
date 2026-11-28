@@ -19,6 +19,9 @@ def build_world(layout, legacy_world, overlay=False):
     nodes = {n['id']: n for n in layout['nodes']}
     if any(s[k] not in nodes for s in layout['segments'] for k in ('from', 'to')):
         raise ValueError('segment endpoint absent from layout')
+    shelf_scale = layout.get('shelf_center_scale', 1.0)
+    if not math.isfinite(shelf_scale) or shelf_scale <= 0:
+        raise ValueError('shelf center scale must be positive and finite')
     root = ET.Element('sdf', version='1.10')
     world = element(root, 'world', name='amhs_layout_review')
     element(world, 'gravity', '0 0 -9.8')
@@ -53,6 +56,14 @@ def build_world(layout, legacy_world, overlay=False):
     plane = element(element(floor, 'geometry'), 'plane')
     element(plane, 'normal', '0 0 1')
     element(plane, 'size', '30 25')
+    if shelf_scale != 1:
+        xs, ys = [n['x'] for n in nodes.values()], [n['y'] for n in nodes.values()]
+        cx, cy = (min(xs)+max(xs))/2, (min(ys)+max(ys))/2
+        width, height = max(xs)-min(xs)+6, max(ys)-min(ys)+6
+        plane.find('size').text = f'{width} {height}'
+        element(floor, 'pose', f'{cx} {cy} 0 0 0 0')
+        visual(world.find("./model[@name='review_floor']/link"), 'floor_surface',
+               (cx, cy, -.02, 0, 0, 0), f'{width} {height} .04', '.22 .25 .28 1')
     shelves = layer('legacy_shelves')
     source = ET.parse(legacy_world).getroot()
     for model in source.findall('./world/model'):
@@ -67,6 +78,8 @@ def build_world(layout, legacy_world, overlay=False):
             if model.find('pose') is not None:
                 raise ValueError('shelf parent transform requires composition')
             pose = [float(v) for v in include.findtext('pose', '0 0 0 0 0 0').split()]
+            pose[0] *= shelf_scale
+            pose[1] *= shelf_scale
             pose[2] += 1.0
             item = visual(shelves, model.get('name'), pose,
                           '0.9 0.4 2', '0.35 0.5 0.7 1')
@@ -111,9 +124,24 @@ def main(argv=None):
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--overlay', action='store_true', help='show route and QR debug markers')
+    parser.add_argument('--agvs', action='store_true', help='two physical AGVs, aligned to outgoing graph edges; no arms')
     args = parser.parse_args(argv)
     layout = json.loads((args.root/'config/layouts/legacy-warehouse-ros1-v1.json').read_text())
-    root = build_world(layout, args.root/'sim/gazebo/worlds/legacy_warehouse.sdf', args.overlay)
+    root = build_world(layout, args.root/'sim/gazebo/worlds/legacy_warehouse.sdf', args.overlay or args.agvs)
+    if args.agvs:
+        from .station_scene import add_cell
+        add_cell(root, layout, with_arms=False)
+        nodes = {node['id']: node for node in layout['nodes']}
+        for number, vehicle in enumerate(layout['fleet'][:2], 1):
+            start = nodes[vehicle['start_node']]
+            outgoing = sorted((e for e in layout['segments'] if e['from'] == vehicle['start_node']),
+                              key=lambda e: e['id'])
+            yaw = 0
+            if outgoing:
+                target = nodes[outgoing[0]['to']]
+                yaw = math.atan2(target['y']-start['y'], target['x']-start['x'])
+            root.find(f"./world/model[@name='burger_{number}']/pose").text = f"{start['x']} {start['y']} 0.02 0 0 {yaw}"
+
     args.output.parent.mkdir(parents=True, exist_ok=True)
     ET.indent(root)
     ET.ElementTree(root).write(args.output, encoding='utf-8', xml_declaration=True)
