@@ -45,7 +45,7 @@ def _route(graph, start, goal, constraints, locked, blocked, max_steps, budget):
             return None
         budget[0] -= 1
         _, tick, _, node = heapq.heappop(frontier)
-        if node == goal and all(("node", goal) not in forbidden.get(t, ())
+        if node == goal and all(not graph.move_resources(goal, None) & set(forbidden.get(t, ()))
                                 for t in range(tick, last_constraint+1)):
             route, key = [], (node, tick)
             while parent[key] is not None:
@@ -96,7 +96,8 @@ def _prioritized(graph, starts, goals, locked, blocked, max_steps, budget):
         constraints = set()
         # Unplanned vehicles still physically occupy their start nodes.
         for other in set(starts)-set(routes)-{vehicle}:
-            constraints.update((tick, ("node", starts[other])) for tick in range(max_steps+1))
+            constraints.update((tick, token) for tick in range(max_steps+1)
+                               for token in graph.move_resources(starts[other], None))
         for other, route in routes.items():
             node = starts[other]
             for tick in range(max_steps+1):
@@ -123,6 +124,12 @@ def plan(graph, starts, goals, *, locked=(), blocked_edges=(), max_steps=128, ma
     if any(type(v) is not int or v < 1 for v in (max_steps, max_search)):
         raise ValueError("positive integer search bounds required")
     locked, blocked = frozenset(locked), frozenset(blocked_edges)
+    occupied = set()
+    for node in starts.values():
+        tokens = graph.move_resources(node, None)
+        if occupied & tokens:
+            raise ValueError('fleet starts overlap an exclusive occupancy resource')
+        occupied.update(tokens)
     if not locked <= starts.keys() or not blocked <= graph.edges.keys():
         raise ValueError("unknown locked vehicle or blocked edge")
     if len(set(goals.values())) != len(goals):

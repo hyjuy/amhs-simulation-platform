@@ -78,6 +78,13 @@ class Graph:
             if name in resources or type(resource.get("capacity", 1)) is not int or resource.get("capacity", 1) != 1:
                 raise ValueError("resources must be distinct with capacity=1")
             resources.add(name)
+        occupancy = {}
+        for node in data['nodes']:
+            declared = node.get('resources', [])
+            if not isinstance(declared, list) or any(not isinstance(r, str) or r not in resources for r in declared):
+                raise ValueError('node resources must refer to declared resources')
+            occupancy[node['id']] = frozenset({('node', node['id'])} |
+                                              {('zone', r) for r in declared})
         edges, swept = {}, {}
         for item in data["segments"]:
             if not isinstance(item, dict):
@@ -95,6 +102,7 @@ class Graph:
             # Hold source AND destination until every command in this barrier is acknowledged.
             tokens = {("node", source), ("node", target), ("lane", *sorted((source, target)))}
             tokens.update(("zone", r) for r in declared)
+            tokens.update(occupancy[source] | occupancy[target])
             if points:
                 if points[source] == points[target]:
                     raise ValueError("zero-length geometric segment")
@@ -117,6 +125,7 @@ class Graph:
                         swept[right].add(token)
         graph = cls()
         graph.nodes = frozenset(nodes)
+        graph.occupancy = MappingProxyType(occupancy)
         graph.points = MappingProxyType(points)
         graph.edges = MappingProxyType({name: Edge(name, *values, frozenset(swept[name]))
                                         for name, values in sorted(edges.items())})
@@ -129,7 +138,7 @@ class Graph:
         if source not in self.nodes:
             raise ValueError("unknown node")
         if edge_id is None:
-            return frozenset({("node", source)})
+            return self.occupancy[source]
         if edge_id not in self.edges or self.edges[edge_id].source != source:
             raise ValueError("segment must leave the current node")
         return self.edges[edge_id].resources
