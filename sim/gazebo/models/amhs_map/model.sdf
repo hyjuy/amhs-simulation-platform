@@ -1,0 +1,17 @@
+<sdf version="1.10">
+  <model name="amhs_map">
+    <static>true</static>
+    <link name="map_floor">
+      <collision name="collision">
+        <geometry><plane><normal>0 0 1</normal><size>32 19.2</size></plane></geometry>
+      </collision>
+      <visual name="occupancy_map">
+        <geometry><plane><normal>0 0 1</normal><size>32 19.2</size></plane></geometry>
+        <material>
+          <ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse>
+          <pbr><metal><albedo_map>model://amhs_map/meshes/map_rotated.png</albedo_map></metal></pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

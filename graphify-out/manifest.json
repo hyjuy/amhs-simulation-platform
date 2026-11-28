@@ -1,0 +1,308 @@
+{
+  ".codex/hooks.json": {
+    "mtime": 1788398542.0,
+    "seen": 1788582878.1508417,
+    "ast_hash": "dd2b51d116729120f803c1c65501dedd",
+    "semantic_hash": "dd2b51d116729120f803c1c65501dedd"
+  },
+  ".devcontainer/devcontainer.json": {
+    "mtime": 1788493425.294758,
+    "seen": 1788582878.150848,
+    "ast_hash": "8e56115b0afcc8e315ccc0d8e6fedef4",
+    "semantic_hash": "8e56115b0afcc8e315ccc0d8e6fedef4"
+  },
+  "infra/docker/verify-environment.sh": {
+    "mtime": 1788588227.9315162,
+    "seen": 1788680487.2560067,
+    "ast_hash": "efe801e7be789c39cea7df3af2ec49b8",
+    "semantic_hash": ""
+  },
+  "ros2_ws/src/amhs_interfaces/test/test_interface_contract.py": {
+    "mtime": 1788399344.0,
+    "seen": 1788582878.1508524,
+    "ast_hash": "e5d8d23ffa2c4147e0b4c4bb6e2fd584",
+    "semantic_hash": "e5d8d23ffa2c4147e0b4c4bb6e2fd584"
+  },
+  "ros2_ws/src/amhs_simulator/amhs_simulator/__init__.py": {
+    "mtime": 1788399420.0,
+    "seen": 1788582878.150854,
+    "ast_hash": "f68ecbd416994c63f99cf99e0d902bfb",
+    "semantic_hash": "f68ecbd416994c63f99cf99e0d902bfb"
+  },
+  "ros2_ws/src/amhs_simulator/amhs_simulator/validation_plan.py": {
+    "mtime": 1788399422.0,
+    "seen": 1788582878.1508558,
+    "ast_hash": "c2232bed62db5a0c29542d31de694e7a",
+    "semantic_hash": "c2232bed62db5a0c29542d31de694e7a"
+  },
+  "ros2_ws/src/amhs_simulator/setup.py": {
+    "mtime": 1788399430.0,
+    "seen": 1788582878.1508572,
+    "ast_hash": "aaeba1528c14180ee8907554b23306cc",
+    "semantic_hash": "aaeba1528c14180ee8907554b23306cc"
+  },
+  "ros2_ws/src/amhs_simulator/test/test_validation_plan.py": {
+    "mtime": 1788399354.0,
+    "seen": 1788582878.1508586,
+    "ast_hash": "fd11678e7cdc8c024ead1547c9bd6a82",
+    "semantic_hash": "fd11678e7cdc8c024ead1547c9bd6a82"
+  },
+  "ros2_ws/src/amhs_traffic_control/amhs_traffic_control/__init__.py": {
+    "mtime": 1788399440.0,
+    "seen": 1788582878.15086,
+    "ast_hash": "1962788cccacb675fe38cbea4c909450",
+    "semantic_hash": "1962788cccacb675fe38cbea4c909450"
+  },
+  "ros2_ws/src/amhs_traffic_control/amhs_traffic_control/reservations.py": {
+    "mtime": 1788399442.0,
+    "seen": 1788582878.1508615,
+    "ast_hash": "a3ae533127f7759932ec176a0b531bff",
+    "semantic_hash": "a3ae533127f7759932ec176a0b531bff"
+  },
+  "ros2_ws/src/amhs_traffic_control/setup.py": {
+    "mtime": 1788399450.0,
+    "seen": 1788582878.1508627,
+    "ast_hash": "88f8c5f954434597b96c09b49af08e91",
+    "semantic_hash": "88f8c5f954434597b96c09b49af08e91"
+  },
+  "ros2_ws/src/amhs_traffic_control/test/test_segment_reservations.py": {
+    "mtime": 1788399358.0,
+    "seen": 1788582878.1508641,
+    "ast_hash": "5828a7d296a89b81286074363b4ff53e",
+    "semantic_hash": "5828a7d296a89b81286074363b4ff53e"
+  },
+  "config/layouts/legacy-warehouse-ros1-v1.json": {
+    "mtime": 1788677142.420548,
+    "seen": 1788680487.2560034,
+    "ast_hash": "e6447991cd7f00890adbe1846e2193b3",
+    "semantic_hash": ""
+  },
+  "ros2_ws/src/amhs_simulator/amhs_simulator/agv_controller.py": {
+    "mtime": 1788584319.7047462,
+    "seen": 1788680487.2560136,
+    "ast_hash": "06e5dfaf009559fb789b886587c61cb7",
+    "semantic_hash": ""
+  },
+  "ros2_ws/src/amhs_simulator/amhs_simulator/legacy_layout_import.py": {
+    "mtime": 1788680000.965643,
+    "seen": 1788680487.2560148,
+    "ast_hash": "410d2f2374245a87f4aeb50dcde7b539",
+    "semantic_hash": ""
+  },
+  "ros2_ws/src/amhs_simulator/amhs_simulator/validation_harness.py": {
+    "mtime": 1788668389.032197,
+    "seen": 1788680487.2560165,
+    "ast_hash": "519d30e8fada638fdb28b0a59c1cea70",
+    "semantic_hash": ""
+  },
+  "ros2_ws/src/amhs_simulator/test/test_agv_controller.py": {
+    "mtime": 1788584319.7084227,
+    "seen": 1788680487.2560217,
+    "ast_hash": "ba338668d06a6eca221cd6495e695d52",
+    "semantic_hash": ""
+  },
+  "ros2_ws/src/amhs_simulator/test/test_legacy_layout_import.py": {
+    "mtime": 1788677197.7422128,
+    "seen": 1788680487.2560234,
+    "ast_hash": "5099712e2d777e81e631aec0f79fb548",
+    "semantic_hash": ""
+  },
+  "ros2_ws/src/amhs_simulator/test/test_validation_harness.py": {
+    "mtime": 1788668525.159191,
+    "seen": 1788680487.2560244,
+    "ast_hash": "c69edbefa1294fd451e581d547b24b7b",
+    "semantic_hash": ""
+  },
+  "sim/gazebo/run_map_preview.sh": {
+    "mtime": 1788587950.7778614,
+    "seen": 1788680487.2560349,
+    "ast_hash": "50f32c53897e4b113c9f0e26a5adfceb",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1788398542.0,
+    "seen": 1788680487.256036,
+    "ast_hash": "21ceb6533048be51308e69e7b74a35cf",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1788583569.7219117,
+    "seen": 1788680487.256038,
+    "ast_hash": "5bcc487b774d3bf1c653b0aff6c88bf4",
+    "semantic_hash": ""
+  },
+  "apps/mes-board/README.md": {
+    "mtime": 1788399428.0,
+    "seen": 1788680487.2560396,
+    "ast_hash": "16ac02e229d9bed6b72a136de2b14355",
+    "semantic_hash": ""
+  },
+  "compose.yaml": {
+    "mtime": 1788582227.2468722,
+    "seen": 1788680487.256041,
+    "ast_hash": "d8ba1b89b2ab9447a9691b6360a20fdf",
+    "semantic_hash": ""
+  },
+  "config/layouts/two-agv-validation.yaml": {
+    "mtime": 1788399372.0,
+    "seen": 1788680487.256042,
+    "ast_hash": "5d2bca9205340ae4ec678f023aeaec79",
+    "semantic_hash": ""
+  },
+  "config/maps/legacy-warehouse-005/map.yaml": {
+    "mtime": 1788590210.2885833,
+    "seen": 1788680487.256043,
+    "ast_hash": "cd5e4ee6474d9a82b676911ed87980fe",
+    "semantic_hash": ""
+  },
+  "docs/architecture/delivery-plan.md": {
+    "mtime": 1788399376.0,
+    "seen": 1788680487.2560444,
+    "ast_hash": "8688a1dea299150b6c5c518df90aa323",
+    "semantic_hash": ""
+  },
+  "docs/architecture/environment-standard.md": {
+    "mtime": 1788399964.0,
+    "seen": 1788680487.2560456,
+    "ast_hash": "6c3bcdb4283b2776ebe2b3e45ec1e78b",
+    "semantic_hash": ""
+  },
+  "docs/mes-analytics/2d-scale-validation.md": {
+    "mtime": 1788399424.0,
+    "seen": 1788680487.2560465,
+    "ast_hash": "917db23f3e634f9860990f61f34e36d2",
+    "semantic_hash": ""
+  },
+  "docs/mes-analytics/README.md": {
+    "mtime": 1788399414.0,
+    "seen": 1788680487.256048,
+    "ast_hash": "73aa393aee65ba9be7f4a1b021598cd6",
+    "semantic_hash": ""
+  },
+  "docs/mes-analytics/analytics-feedback.md": {
+    "mtime": 1788399420.0,
+    "seen": 1788680487.256049,
+    "ast_hash": "19d407c63cf10602fd816a7159f63d0d",
+    "semantic_hash": ""
+  },
+  "docs/mes-analytics/legacy-layout-import.md": {
+    "mtime": 1788680000.989648,
+    "seen": 1788680487.2560499,
+    "ast_hash": "eb85952c9eed7d27df090fa4e9db1870",
+    "semantic_hash": ""
+  },
+  "docs/mes-analytics/mes-board.md": {
+    "mtime": 1788399416.0,
+    "seen": 1788680487.2560506,
+    "ast_hash": "829ebd2d5200a6bc441c53c9acc2f5a2",
+    "semantic_hash": ""
+  },
+  "docs/mes-analytics/validation-harness.md": {
+    "mtime": 1788668802.6442542,
+    "seen": 1788680487.256052,
+    "ast_hash": "69f6e80b00759b62546d007f9712767b",
+    "semantic_hash": ""
+  },
+  "docs/testing/amhs-harness.tdd.md": {
+    "mtime": 1788668802.6522563,
+    "seen": 1788680487.256053,
+    "ast_hash": "fada9c8d60689b13a1f7497fa493838b",
+    "semantic_hash": ""
+  },
+  "docs/testing/legacy-layout-import.tdd.md": {
+    "mtime": 1788680527.3272402,
+    "seen": 1788683561.9713106,
+    "ast_hash": "ce6e1316fd2f2b537a39c4c89cd6c0ac",
+    "semantic_hash": ""
+  },
+  "docs/testing/phase-1-foundation.tdd.md": {
+    "mtime": 1788399594.0,
+    "seen": 1788680487.256055,
+    "ast_hash": "f2edbcf7d7287c8fb64692573350d47a",
+    "semantic_hash": ""
+  },
+  "ros2_ws/src/amhs_interfaces/CMakeLists.txt": {
+    "mtime": 1788399396.0,
+    "seen": 1788680487.2560563,
+    "ast_hash": "d61e28f8d6f1986773ca874dd3a16a9a",
+    "semantic_hash": ""
+  },
+  "ros2_ws/src/amhs_interfaces/README.md": {
+    "mtime": 1788399424.0,
+    "seen": 1788680487.256057,
+    "ast_hash": "669dbdc086d20edc4356ee569117e0e5",
+    "semantic_hash": ""
+  },
+  "ros2_ws/src/amhs_simulator/README.md": {
+    "mtime": 1788399436.0,
+    "seen": 1788680487.2560582,
+    "ast_hash": "fc8fbd99ee52258e626ea15644850f2e",
+    "semantic_hash": ""
+  },
+  "ros2_ws/src/amhs_simulator/TDD_EVIDENCE.md": {
+    "mtime": 1788399500.0,
+    "seen": 1788680487.2560594,
+    "ast_hash": "30308eac1d7e6454171114782681ba94",
+    "semantic_hash": ""
+  },
+  "ros2_ws/src/amhs_traffic_control/README.md": {
+    "mtime": 1788399456.0,
+    "seen": 1788680487.2560604,
+    "ast_hash": "be0aeca6e3633d27092c5faca13487b8",
+    "semantic_hash": ""
+  },
+  "ros2_ws/src/amhs_traffic_control/TDD_EVIDENCE.md": {
+    "mtime": 1788399502.0,
+    "seen": 1788680487.2560616,
+    "ast_hash": "f7b8f25d366984b3778bef7b4ffb97cf",
+    "semantic_hash": ""
+  },
+  "config/maps/legacy-warehouse-005/map_rotated.png": {
+    "mtime": 1788590210.2710867,
+    "seen": 1788680487.2560632,
+    "ast_hash": "22ff1814561027857d587c62304ca268",
+    "semantic_hash": ""
+  },
+  "sim/gazebo/models/amhs_map/meshes/map_rotated.png": {
+    "mtime": 1788586758.3759096,
+    "seen": 1788680487.2560642,
+    "ast_hash": "22ff1814561027857d587c62304ca268",
+    "semantic_hash": ""
+  },
+  "sim/gazebo/models/cargo_box/ssapang_box/materials/textures/box.png": {
+    "mtime": 1684285232.0,
+    "seen": 1788680487.2560654,
+    "ast_hash": "634e8de906033b313ef9fc1d94931fd4",
+    "semantic_hash": ""
+  },
+  "ros2_ws/src/amhs_simulator/amhs_simulator/layout_preview.py": {
+    "mtime": 1788682575.1580987,
+    "seen": 1788683561.9711185,
+    "ast_hash": "e291f3daf6fb8666a6f616a1b9a2ee74",
+    "semantic_hash": ""
+  },
+  "ros2_ws/src/amhs_simulator/test/test_layout_preview.py": {
+    "mtime": 1788683417.0189638,
+    "seen": 1788683561.9711428,
+    "ast_hash": "2314a10bce153e1d69d7e7df27cd6b23",
+    "semantic_hash": ""
+  },
+  "sim/gazebo/run_layout_preview.sh": {
+    "mtime": 1788682575.15927,
+    "seen": 1788683561.9711719,
+    "ast_hash": "0fafdbb078b60866fb44718082e22be6",
+    "semantic_hash": ""
+  },
+  "docs/mes-analytics/layout-preview.md": {
+    "mtime": 1788683201.789779,
+    "seen": 1788683561.971288,
+    "ast_hash": "546c342956f1398241913541fc815064",
+    "semantic_hash": ""
+  },
+  "docs/testing/layout-preview.tdd.md": {
+    "mtime": 1788683201.8057804,
+    "seen": 1788683561.971307,
+    "ast_hash": "f27c62b3f0e3c6af0e4827b9b3520bd3",
+    "semantic_hash": ""
+  }
+}

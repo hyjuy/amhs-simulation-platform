@@ -1,0 +1,1 @@
+{"scenario_id":"ros-ack-smoke","layout_version":"station-preview-v1","demand_version":"two-job-external-ack-v1","policy_version":"reference","seed":7,"fleet_size":2,"measurement_start_s":0,"measurement_end_s":30,"drain_end_s":45,"expected_job_ids":["ros-a","ros-b"]}

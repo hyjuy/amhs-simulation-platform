@@ -1,0 +1,190 @@
+{
+  "communities": {
+    "0": [
+      "ros2_ws_src_amhs_traffic_control_amhs_traffic_control_reservations_rationale_5",
+      "ros2_ws_src_amhs_traffic_control_amhs_traffic_control_reservations_segmentreservationbook",
+      "ros2_ws_src_amhs_traffic_control_amhs_traffic_control_reservations_segmentreservationbook_init",
+      "ros2_ws_src_amhs_traffic_control_test_test_segment_reservations_segmentreservationbooktests",
+      "ros2_ws_src_amhs_traffic_control_test_test_segment_reservations_segmentreservationbooktests_test_first_agv_can_reserve_an_available_segment",
+      "ros2_ws_src_amhs_traffic_control_test_test_segment_reservations_segmentreservationbooktests_test_non_owner_cannot_release_an_occupied_segment",
+      "ros2_ws_src_amhs_traffic_control_test_test_segment_reservations_segmentreservationbooktests_test_owner_can_release_a_segment_for_the_next_agv",
+      "ros2_ws_src_amhs_traffic_control_test_test_segment_reservations_segmentreservationbooktests_test_second_agv_cannot_enter_an_occupied_segment"
+    ],
+    "1": [
+      "ros2_ws_src_amhs_interfaces_test_test_interface_contract",
+      "ros2_ws_src_amhs_interfaces_test_test_interface_contract_interfacecontracttest",
+      "ros2_ws_src_amhs_interfaces_test_test_interface_contract_interfacecontracttest_test_required_ros2_interface_files_exist",
+      "ros2_ws_src_amhs_interfaces_test_test_interface_contract_interfacecontracttest_test_telemetry_is_traceable_and_feedback_is_safe_to_apply",
+      "ros2_ws_src_amhs_interfaces_test_test_interface_contract_interfacecontracttest_test_transport_action_has_goal_result_and_feedback_sections",
+      "ros2_ws_src_amhs_interfaces_test_test_interface_contract_rationale_1"
+    ],
+    "2": [
+      "ros2_ws_src_amhs_simulator_amhs_simulator_validation_plan_fleetvalidationplan",
+      "ros2_ws_src_amhs_simulator_amhs_simulator_validation_plan_rationale_9",
+      "ros2_ws_src_amhs_simulator_test_test_validation_plan_fleetvalidationplantests",
+      "ros2_ws_src_amhs_simulator_test_test_validation_plan_fleetvalidationplantests_test_grows_through_explicit_stages_after_a_passing_gate",
+      "ros2_ws_src_amhs_simulator_test_test_validation_plan_fleetvalidationplantests_test_rejects_a_fleet_below_the_two_agv_baseline",
+      "ros2_ws_src_amhs_simulator_test_test_validation_plan_fleetvalidationplantests_test_starts_functional_validation_with_two_agvs"
+    ],
+    "3": [
+      "ros2_ws_src_amhs_simulator_amhs_simulator_init",
+      "ros2_ws_src_amhs_simulator_amhs_simulator_init_rationale_1",
+      "ros2_ws_src_amhs_simulator_amhs_simulator_validation_plan",
+      "ros2_ws_src_amhs_simulator_amhs_simulator_validation_plan_rationale_1"
+    ],
+    "4": [
+      "ros2_ws_src_amhs_simulator_amhs_simulator_validation_plan_fleetvalidationplan_init",
+      "ros2_ws_src_amhs_simulator_amhs_simulator_validation_plan_invalidfleetsize",
+      "ros2_ws_src_amhs_simulator_amhs_simulator_validation_plan_rationale_5",
+      "valueerror"
+    ],
+    "5": [
+      "ros2_ws_src_amhs_traffic_control_amhs_traffic_control_init",
+      "ros2_ws_src_amhs_traffic_control_amhs_traffic_control_init_rationale_1",
+      "ros2_ws_src_amhs_traffic_control_amhs_traffic_control_reservations",
+      "ros2_ws_src_amhs_traffic_control_amhs_traffic_control_reservations_rationale_1"
+    ],
+    "6": [
+      "infra_docker_verify_environment",
+      "infra_docker_verify_environment_sh__entry"
+    ],
+    "7": [
+      "ros2_ws_src_amhs_simulator_amhs_simulator_validation_plan_fleetvalidationplan_advance_after_pass",
+      "ros2_ws_src_amhs_simulator_amhs_simulator_validation_plan_rationale_29"
+    ],
+    "8": [
+      "ros2_ws_src_amhs_simulator_amhs_simulator_validation_plan_fleetvalidationplan_current_fleet_size",
+      "ros2_ws_src_amhs_simulator_amhs_simulator_validation_plan_rationale_25"
+    ],
+    "9": [
+      "ros2_ws_src_amhs_simulator_test_test_validation_plan",
+      "ros2_ws_src_amhs_simulator_test_test_validation_plan_rationale_1"
+    ],
+    "10": [
+      "ros2_ws_src_amhs_traffic_control_amhs_traffic_control_reservations_rationale_11",
+      "ros2_ws_src_amhs_traffic_control_amhs_traffic_control_reservations_segmentreservationbook_reserve"
+    ],
+    "11": [
+      "ros2_ws_src_amhs_traffic_control_amhs_traffic_control_reservations_rationale_19",
+      "ros2_ws_src_amhs_traffic_control_amhs_traffic_control_reservations_segmentreservationbook_release"
+    ],
+    "12": [
+      "ros2_ws_src_amhs_traffic_control_test_test_segment_reservations",
+      "ros2_ws_src_amhs_traffic_control_test_test_segment_reservations_rationale_1"
+    ],
+    "13": [
+      "ros2_ws_src_amhs_simulator_setup"
+    ],
+    "14": [
+      "ros2_ws_src_amhs_traffic_control_setup"
+    ]
+  },
+  "cohesion": {
+    "0": 0.39285714285714285,
+    "1": 0.3333333333333333,
+    "2": 0.5333333333333333,
+    "3": 0.5,
+    "4": 0.5,
+    "5": 0.5,
+    "6": 1.0,
+    "7": 1.0,
+    "8": 1.0,
+    "9": 1.0,
+    "10": 1.0,
+    "11": 1.0,
+    "12": 1.0,
+    "13": 1.0,
+    "14": 1.0
+  },
+  "gods": [
+    {
+      "id": "ros2_ws_src_amhs_traffic_control_amhs_traffic_control_reservations_segmentreservationbook",
+      "label": "SegmentReservationBook",
+      "degree": 12
+    },
+    {
+      "id": "ros2_ws_src_amhs_simulator_amhs_simulator_validation_plan_fleetvalidationplan",
+      "label": "FleetValidationPlan",
+      "degree": 11
+    },
+    {
+      "id": "ros2_ws_src_amhs_simulator_amhs_simulator_validation_plan_invalidfleetsize",
+      "label": "InvalidFleetSize",
+      "degree": 7
+    },
+    {
+      "id": "ros2_ws_src_amhs_simulator_test_test_validation_plan_fleetvalidationplantests",
+      "label": "FleetValidationPlanTests",
+      "degree": 6
+    },
+    {
+      "id": "ros2_ws_src_amhs_traffic_control_test_test_segment_reservations_segmentreservationbooktests",
+      "label": "SegmentReservationBookTests",
+      "degree": 6
+    },
+    {
+      "id": "ros2_ws_src_amhs_interfaces_test_test_interface_contract_interfacecontracttest",
+      "label": "InterfaceContractTest",
+      "degree": 4
+    },
+    {
+      "id": "infra_docker_verify_environment_sh__entry",
+      "label": "verify-environment.sh script",
+      "degree": 1
+    },
+    {
+      "id": "ros2_ws_src_amhs_interfaces_test_test_interface_contract_rationale_1",
+      "label": "Contract checks for the AMHS ROS 2 interface package. Run with: python -m\u2026",
+      "degree": 1
+    },
+    {
+      "id": "ros2_ws_src_amhs_simulator_amhs_simulator_init_rationale_1",
+      "label": "Dependency-free domain primitives for 2D AMHS functional validation.",
+      "degree": 1
+    },
+    {
+      "id": "ros2_ws_src_amhs_simulator_amhs_simulator_validation_plan_rationale_1",
+      "label": "Fleet-size gates for repeatable 2D AGV validation.",
+      "degree": 1
+    }
+  ],
+  "surprises": [
+    {
+      "source": "FleetValidationPlanTests",
+      "target": "InvalidFleetSize",
+      "source_files": [
+        "ros2_ws/src/amhs_simulator/test/test_validation_plan.py",
+        "ros2_ws/src/amhs_simulator/amhs_simulator/validation_plan.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "FleetValidationPlanTests",
+      "target": "FleetValidationPlan",
+      "source_files": [
+        "ros2_ws/src/amhs_simulator/test/test_validation_plan.py",
+        "ros2_ws/src/amhs_simulator/amhs_simulator/validation_plan.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "why": "inferred connection - not explicitly stated in source"
+    },
+    {
+      "source": "SegmentReservationBookTests",
+      "target": "SegmentReservationBook",
+      "source_files": [
+        "ros2_ws/src/amhs_traffic_control/test/test_segment_reservations.py",
+        "ros2_ws/src/amhs_traffic_control/amhs_traffic_control/reservations.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "why": "inferred connection - not explicitly stated in source"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

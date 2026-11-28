@@ -12,6 +12,7 @@ setup(
         ("share/" + package_name, ["package.xml", "README.md"]),
     ],
     install_requires=["setuptools"],
+    entry_points={"console_scripts": ["station_runtime = amhs_simulator.station_runtime:main"]},
     zip_safe=True,
     maintainer="AMHS Simulation Platform Team",
     maintainer_email="team@example.invalid",
