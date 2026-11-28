@@ -1,0 +1,6 @@
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="kuka_kr50_r2100">
+<xacro:include filename="kr50_r2100_macro.xacro"/>
+<xacro:kuka_kr50_r2100_robot prefix="" package_name="kuka_iontec_support"/>
+<link name="world"/>
+<joint name="world_fixed" type="fixed"><parent link="world"/><child link="base_link"/></joint>
+</robot>

@@ -1,0 +1,31 @@
+{
+  "upstream_url": "https://github.com/kroshu/kuka_robot_descriptions",
+  "upstream_commit": "e7d54de497aede62e65ff67249f4974b19a6928d",
+  "rated_payload_kg": 50,
+  "reach_m": 2.101,
+  "grasp_verified": false,
+  "payload_dynamics_verified": false,
+  "controller": "native Gazebo PID; simulation tuning, not KUKA servo behavior",
+  "files": {
+    "LICENSE": "b246743db2810348d271c24bbfb2824bb37543bc97ddbe52216e40a30c9e9f05",
+    "meshes/collision/base_link.stl": "45a9312496e0b13fb90214d5b6e8bdec85147fee3480346ffd18141566207e6f",
+    "meshes/collision/link_1.stl": "ec97904a54951ddda148ad93a3cf4921c64b44bae27cb99261c1b53ab79f8474",
+    "meshes/collision/link_2.stl": "0c6e378edf7d47a04499a2a9560fdc0a207752d31dc214bbfbabbc8c4a9cc44e",
+    "meshes/collision/link_3.stl": "30ed117b27a543f69877e3b4810c555edaab1999e5640845faa3f76554d0db42",
+    "meshes/collision/link_4.stl": "330af9659c471be0afaba50c15c045966e7e746896cf414ba286ef65bc502afa",
+    "meshes/collision/link_5.stl": "544d72a063c3e1b143a90397c601920ce30a16f26ac6cf051f7c53c15bc13d20",
+    "meshes/collision/link_6.stl": "4ff32032139109ce637fa8b440ac25be6b6997d220d76a8481b1c983abee4d5b",
+    "meshes/visual/base_link.dae": "c74bc717bf3ccc90381a31a53832589d55482f1141b40a9a97fc7cba852fdcf3",
+    "meshes/visual/link_1.dae": "b176ecaae990136c63f03933e87a2f80b57676de5b5500dba83ba6aa5e9506af",
+    "meshes/visual/link_2.dae": "7db7743567ae9b19b758b56942cc91b4cf0e6cc67fe4c73fe3f3c6146a025473",
+    "meshes/visual/link_3.dae": "459d974568f0187c756c1206afb21fa003e6d547b34b0a0d08554d4f838264a5",
+    "meshes/visual/link_4.dae": "1eac9a8694af5432aa5b76a42d162659834dc1dbcc933b5159ac6f8fdc87b515",
+    "meshes/visual/link_5.dae": "49a11bd0ce813e601f21c8c5155579687988ff0a3f4853e1b0b44cc1b9af4866",
+    "meshes/visual/link_6.dae": "ba647cec1376ed2ad0cfd77e7c807b80babba9387978c35182460483c7f6aa79",
+    "model.config": "d79887947f0c4df8d72fff6f3b48c5d84f8f8dc45bbea98f9888d00bc5c7b8d4",
+    "model.sdf": "2b9c706a517924dc7c180bce630bb5f49f3f065a32ef4f9c2f2f431f17d5a208",
+    "source/gazebo.urdf.xacro": "3d183fb1cc86dcb22d0ec24f9cff5a5d0f3be89af6c75d2d049cbcfd30234e2e",
+    "source/kr50_r2100_macro.xacro": "564d086b1e0d2a036e00bc3f7b6ce5c76281356adda8e2083003be0b074a4930",
+    "source/robot.urdf": "74e46355f4e7be17427818c4a02d36c76781ff7c656de580861cf6dd6c31bdfb"
+  }
+}

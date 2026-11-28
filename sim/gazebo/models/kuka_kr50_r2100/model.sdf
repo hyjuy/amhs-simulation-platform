@@ -1,0 +1,430 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.12">
+  <model name="kuka_kr50_r2100">
+    <joint name="world_fixed" type="fixed">
+      <pose relative_to="__model__">0 0 0 0 0 0</pose>
+      <parent>world</parent>
+      <child>base_link</child>
+    </joint>
+    <link name="base_link">
+      <pose relative_to="world_fixed">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.035340775450202103 0.00032488055861815899 0.16988011760382199 -0.095522242764739682 0.0051656899538818773 1.5692512343174829</pose>
+        <mass>111.02</mass>
+        <inertia>
+          <ixx>3.2177145004213799</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>2.2094416675837598</iyy>
+          <iyz>0</iyz>
+          <izz>3.52194780966785</izz>
+        </inertia>
+      </inertial>
+      <collision name="base_link_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://kuka_kr50_r2100/meshes/collision/base_link.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="base_link_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://kuka_kr50_r2100/meshes/visual/base_link.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="joint_1" type="revolute">
+      <pose relative_to="base_link">0 0 0.23599999999999999 3.1415926535897931 0 0</pose>
+      <parent>base_link</parent>
+      <child>link_1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.2288591124999999</lower>
+          <upper>3.2288591124999999</upper>
+          <effort>5527.1999999999998</effort>
+          <velocity>3.14159265358979</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="link_1">
+      <pose relative_to="joint_1">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.038298445595854901 -0.030886489709670902 -0.235396902770139 -0.9012026077142693 -0.88051852699915323 2.770605684460564</pose>
+        <mass>172.73500000000001</mass>
+        <inertia>
+          <ixx>5.24555012484584</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>7.5101448256266004</iyy>
+          <iyz>0</iyz>
+          <izz>8.8841581866586292</izz>
+        </inertia>
+      </inertial>
+      <collision name="link_1_collision">
+        <pose>0 -2.8901664459877539e-17 0.23599999999999999 -3.1415926535897931 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://kuka_kr50_r2100/meshes/collision/link_1.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="link_1_visual">
+        <pose>0 -2.8901664459877539e-17 0.23599999999999999 -3.1415926535897931 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://kuka_kr50_r2100/meshes/visual/link_1.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="joint_2" type="revolute">
+      <pose relative_to="link_1">0.17499999999999999 0.053999999999999999 -0.33900000000000002 1.5707963267948959 0 0</pose>
+      <parent>link_1</parent>
+      <child>link_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.0543261875000001</lower>
+          <upper>1.0471975499999999</upper>
+          <effort>4257.4448665878499</effort>
+          <velocity>3.0543261909900798</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="link_2">
+      <pose relative_to="joint_2">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.32239068528385101 0.0011177475656806901 -0.092196509277971697 2.004398035655782 -1.4175712597169765 -0.44110711397818431</pose>
+        <mass>108.86</mass>
+        <inertia>
+          <ixx>15.3115976467419</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1.25648697469283</iyy>
+          <iyz>0</iyz>
+          <izz>15.5308363638855</izz>
+        </inertia>
+      </inertial>
+      <collision name="link_2_collision">
+        <pose>-0.57500000000000007 -0.17499999999999999 0.054000000000000062 1.570796326794897 0 1.5707963267948957</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://kuka_kr50_r2100/meshes/collision/link_2.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="link_2_visual">
+        <pose>-0.57500000000000007 -0.17499999999999999 0.054000000000000062 1.570796326794897 0 1.5707963267948957</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://kuka_kr50_r2100/meshes/visual/link_2.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="joint_3" type="revolute">
+      <pose relative_to="link_2">0.89000000000000001 0 -0.097500000000000003 0 0 0</pose>
+      <parent>link_2</parent>
+      <child>link_3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.0943950999999998</lower>
+          <upper>2.8797932624999998</upper>
+          <effort>1622.22974146059</effort>
+          <velocity>3.0543261909900798</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="link_3">
+      <pose relative_to="joint_3">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.031330108979438102 -0.020586332757478499 0.14882084299946699 -1.4493563584878784 -1.5363130245492644 2.8775665315925556</pose>
+        <mass>76.986999999999995</mass>
+        <inertia>
+          <ixx>1.92337293034476</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1.27849052849714</iyy>
+          <iyz>0</iyz>
+          <izz>2.39171458731211</izz>
+        </inertia>
+      </inertial>
+      <collision name="link_3_collision">
+        <pose>-0.1750000000000001 1.4650000000000001 0.15150000000000011 1.570796326794897 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://kuka_kr50_r2100/meshes/collision/link_3.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="link_3_visual">
+        <pose>-0.1750000000000001 1.4650000000000001 0.15150000000000011 1.570796326794897 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://kuka_kr50_r2100/meshes/visual/link_3.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="joint_4" type="revolute">
+      <pose relative_to="link_3">0.30804999999999999 -0.050000000000000003 0.1515 1.5707963267948959 5.5511151231257827e-17 -1.5707963267948959</pose>
+      <parent>link_3</parent>
+      <child>link_4</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.1415926500000002</lower>
+          <upper>3.1415926500000002</upper>
+          <effort>535.43596955677401</effort>
+          <velocity>4.3633231299858197</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="link_4">
+      <pose relative_to="joint_4">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.000189432198144002 0.024470785786346701 -0.41246255028966999 0.8285897980907394 -1.4728909399076855 -1.5762766074839418</pose>
+        <mass>36.937064569</mass>
+        <inertia>
+          <ixx>0.155169399999395</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>2.4053585055787399</iyy>
+          <iyz>0</iyz>
+          <izz>2.4060052385932602</izz>
+        </inertia>
+      </inertial>
+      <collision name="link_4_collision">
+        <pose>-1.5149999999999999 4.3518120351532488e-17 0.48304999999999998 1.8369701987210299e-16 1.5707963267948966 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://kuka_kr50_r2100/meshes/collision/link_4.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="link_4_visual">
+        <pose>-1.5149999999999999 4.3518120351532488e-17 0.48304999999999998 1.8369701987210299e-16 1.5707963267948966 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://kuka_kr50_r2100/meshes/visual/link_4.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="joint_5" type="revolute">
+      <pose relative_to="link_4">0 0.047950000000000013 -0.7269500000000001 -1.5707963267948957 1.5707963267948966 0</pose>
+      <parent>link_4</parent>
+      <child>link_5</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.1816615625</lower>
+          <upper>2.1816615625</upper>
+          <effort>483.3609573032</effort>
+          <velocity>4.3633231299858197</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="link_5">
+      <pose relative_to="joint_5">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.0338747121969276 0.00047815719661916197 -0.056391465235363099 -1.5546090234283125 -1.0268303292864103 -0.022362976298049841</pose>
+        <mass>16.209</mass>
+        <inertia>
+          <ixx>0.104253153076611</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.080454547765652001</iyy>
+          <iyz>0</iyz>
+          <izz>0.12977539493381399</izz>
+        </inertia>
+      </inertial>
+      <collision name="link_5_collision">
+        <pose>-1.21 1.5149999999999999 -0.047949999999999993 1.570796326794897 0 -6.1232339957367648e-17</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://kuka_kr50_r2100/meshes/collision/link_5.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="link_5_visual">
+        <pose>-1.21 1.5149999999999999 -0.047949999999999993 1.570796326794897 0 -6.1232339957367648e-17</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://kuka_kr50_r2100/meshes/visual/link_5.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="joint_6" type="revolute">
+      <pose relative_to="link_5">0.14899999999999999 0 -0.047950000000000013 1.5707963267948959 5.5511151231257827e-17 -1.5707963267948959</pose>
+      <parent>link_5</parent>
+      <child>link_6</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-6.1086523750000001</lower>
+          <upper>6.1086523750000001</upper>
+          <effort>338.39314325202798</effort>
+          <velocity>6.2831853071795898</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="link_6">
+      <pose relative_to="joint_6">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.0039254143646408803 5.4143646408839804e-06 -0.0015214088397790099 -0.26572074696656067 0.00051458553405548215 1.5711462974968677</pose>
+        <mass>3.6200000000000001</mass>
+        <inertia>
+          <ixx>0.0054388412292123798</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0049705000463877097</iyy>
+          <iyz>0</iyz>
+          <izz>0.0066798927355435503</izz>
+        </inertia>
+      </inertial>
+      <collision name="link_6_collision">
+        <pose>-1.5149999999999999 -4.7374191638277889e-17 1.359 1.224646799147353e-16 1.5707963267948966 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://kuka_kr50_r2100/meshes/collision/link_6.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="link_6_visual">
+        <pose>-1.5149999999999999 -4.7374191638277889e-17 1.359 1.224646799147353e-16 1.5707963267948966 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://kuka_kr50_r2100/meshes/visual/link_6.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <frame name="base_link-base" attached_to="base_link">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="base" attached_to="base_link-base">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="link6-flange" attached_to="link_6">
+      <pose>0 0 -0.035999999999999997 0 1.5707963267948966 0</pose>
+    </frame>
+    <frame name="flange" attached_to="link6-flange">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="link6-tool0" attached_to="link_6">
+      <pose>0 0 -0.035999999999999997 3.1415926535897931 1.224646799147353e-16 3.1415926535897931</pose>
+    </frame>
+    <frame name="tool0" attached_to="link6-tool0">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>joint_1</joint_name>
+      <topic>/kuka_kr50_r2100/joint_1/cmd_pos</topic>
+      <p_gain>100000</p_gain>
+      <i_gain>200</i_gain>
+      <d_gain>3000</d_gain>
+      <cmd_max>5527.2</cmd_max>
+      <cmd_min>-5527.2</cmd_min>
+      <initial_position>0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>joint_2</joint_name>
+      <topic>/kuka_kr50_r2100/joint_2/cmd_pos</topic>
+      <p_gain>100000</p_gain>
+      <i_gain>200</i_gain>
+      <d_gain>3000</d_gain>
+      <cmd_max>4257.44486658785</cmd_max>
+      <cmd_min>-4257.44486658785</cmd_min>
+      <initial_position>0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>joint_3</joint_name>
+      <topic>/kuka_kr50_r2100/joint_3/cmd_pos</topic>
+      <p_gain>100000</p_gain>
+      <i_gain>200</i_gain>
+      <d_gain>3000</d_gain>
+      <cmd_max>1622.22974146059</cmd_max>
+      <cmd_min>-1622.22974146059</cmd_min>
+      <initial_position>0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>joint_4</joint_name>
+      <topic>/kuka_kr50_r2100/joint_4/cmd_pos</topic>
+      <p_gain>3000</p_gain>
+      <i_gain>50</i_gain>
+      <d_gain>20</d_gain>
+      <cmd_max>535.435969556774</cmd_max>
+      <cmd_min>-535.435969556774</cmd_min>
+      <initial_position>0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>joint_5</joint_name>
+      <topic>/kuka_kr50_r2100/joint_5/cmd_pos</topic>
+      <p_gain>3000</p_gain>
+      <i_gain>50</i_gain>
+      <d_gain>20</d_gain>
+      <cmd_max>483.3609573032</cmd_max>
+      <cmd_min>-483.3609573032</cmd_min>
+      <initial_position>0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>joint_6</joint_name>
+      <topic>/kuka_kr50_r2100/joint_6/cmd_pos</topic>
+      <p_gain>300</p_gain>
+      <i_gain>50</i_gain>
+      <d_gain>2</d_gain>
+      <cmd_max>338.393143252028</cmd_max>
+      <cmd_min>-338.393143252028</cmd_min>
+      <initial_position>0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/kuka_kr50_r2100/joint_states</topic>
+    </plugin>
+  </model>
+</sdf>
