@@ -17,3 +17,9 @@ dist/
 # Runtime data
 data/runtime/
 *.db
+
+# Local run evidence and upstream copies (docs cite paths; files stay local)
+artifacts/
+
+# Dated graphify snapshots
+graphify-out/2026-*/
